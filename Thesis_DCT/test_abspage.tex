@@ -1,0 +1,10 @@
+\documentclass{article}
+\usepackage{zref-abspage}
+\usepackage{zref-user}
+\usepackage{zref-lastpage}
+\begin{document}
+Page 1: \the\value{abspage}
+\newpage
+Page 2: \the\value{abspage}
+Total pages: \makeatletter\zref@extractdefault{LastPage}{abspage}{1}\makeatother
+\end{document}

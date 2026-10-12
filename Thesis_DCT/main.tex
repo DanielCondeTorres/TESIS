@@ -1,4 +1,4 @@
-\documentclass[12pt, twoside, openany]{book} 
+\documentclass[12pt, twoside, openright]{book} 
 
 % Encoding and language
 \usepackage[utf8]{inputenc}
@@ -47,7 +47,7 @@
 \usepackage{pdfpages}
 
 \usepackage{csquotes}
-\usepackage[style=chem-acs, backend=biber, articletitle=true, chaptertitle=true,doi=true]{biblatex}
+\usepackage[style=chem-acs, backend=biber, articletitle=true, chaptertitle=true,doi=true, maxnames=3, minnames=3]{biblatex}
 \addbibresource{references.bib}  % Load external .bib 
 
 %%%%%PONER BIEN BIBLIO?
@@ -89,20 +89,19 @@
 \renewcommand{\headrulewidth}{0.4pt} 
 
 % Macro to insert the folding peptide image based on page progress
+\makeatletter
 \newcommand{\insertpeptide}{%
-%   \ifnum\value{page}>0 % Ensure page number is positive
-%     \setrefcountdefault{240}% Set fallback to 240 if LastPage is not yet defined
-%     \edef\totalpagesnum{\getpagerefnumber{LastPage}}%
-%     % Calculate index: round(1 + (page - 1)/(total_pages - 1) * 239) and clamp between 1 and 240
-%     \edef\imgindex{\fpeval{min(240, max(1, round(1 + (\thepage - 1) / (\totalpagesnum - 1) * 239, 0)))}}%
-%     % Load the image (scaled to 2.1cm height so it is clearly visible in the footer)
-%     \raisebox{-0.32\height}{\includegraphics[height=2.1cm]{FOLDING_PEPTIDE_PICTURE/folding_\imgindex.png}}%
-%   \fi
+  \ifnum\value{abspage}>0
+    \edef\totalpagesnum{\zref@extractdefault{LastPage}{abspage}{240}}%
+    \edef\imgindex{\fpeval{min(240, max(1, round(1 + (\value{abspage} - 1) / max(1, \totalpagesnum - 1) * 239, 0)))}}%
+    \raisebox{-0.32\height}{\includegraphics[height=2.1cm]{FOLDING_PEPTIDE_PICTURE/folding_\imgindex.png}}%
+  \fi
 }
+\makeatother
 
 % Define footers (page numbers and folding peptide on outer corners)
 \fancyfoot[LE]{\thepage} % Even pages: page number on right
-\fancyfoot[RO]{\thepage} % Odd pages: page number on left
+\fancyfoot[RO]{\thepage\quad\insertpeptide} % Odd pages: page number on left
 
 % Remove headers & footers from cover, index, and chapter pages
 \fancypagestyle{plain}{%
@@ -110,7 +109,7 @@
     \renewcommand{\headrulewidth}{0pt} % Remove header line
     \renewcommand{\footrulewidth}{0pt} % Remove footer line
     \fancyfoot[LE]{\thepage} % Even pages: page number on left
-    \fancyfoot[RO]{\thepage} % Odd pages: page number on right
+    \fancyfoot[RO]{\thepage\quad\insertpeptide} % Odd pages: page number on right
 }
 
 
@@ -166,7 +165,7 @@
 % Ensure chapter pages have no headers, footers, or page numbers
 \makeatletter
 \renewcommand{\chapter}{%
-    \clearpage
+    \cleardoublepage
     \thispagestyle{plain} % Remove headers/footers
     \pagestyle{fancy} % Resume normal headers and footers from next page
     \@afterindentfalse
@@ -232,6 +231,7 @@
 
 \usepackage{refcount}
 \usepackage{xfp}
+\usepackage{zref-abspage,zref-lastpage}
 
 % Hyperlinks (Loaded last for compatibility)
 \usepackage[colorlinks=true, linkcolor=USCBlue, citecolor=USCBlue, urlcolor=USCBlue]{hyperref}
@@ -241,6 +241,7 @@
 \begin{document}
 
 \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{Portada_Contraportada/Portada_tese.pdf} 
+\cleardoublepage
 
 %\title{Computational Insights into the Biophysics of Antimicrobial Peptides and the Rational Design of Environment-Conditioned Peptide Therapeutics}
 %\author{Daniel Conde Torres}
@@ -288,8 +289,10 @@
 
 
 
+\cleardoublepage
 
 \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{Portada_Contraportada/Portada_interna.pdf}
+\cleardoublepage
 
 % Declaracion responsable
 \pagenumbering{Roman}
@@ -300,15 +303,17 @@
 % \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{authorization_apg.pdf} % Authorization angel
 
 
+\cleardoublepage
 \include{General_Sections/Acknowledgements}
-
+\cleardoublepage
 \tableofcontents
 
 %% Article Relationship
+\cleardoublepage
 \include{General_Sections/List_of_publications}
 
 %Abbreviations and Acronyms
-\newpage
+\cleardoublepage
 \section*{Abbreviations and Acronyms} % Use \section* instead of \chapter*
 \phantomsection
 \addcontentsline{toc}{chapter}{Abbreviations and Acronyms} % Add to ToC at chapter level
@@ -378,7 +383,7 @@
         \textbf{PCA} \> Principal Component Analysis \\
         \textbf{PDB} \> Protein Data Bank \\
         \textbf{PE} \> Phosphatidylethanolamine \\
-        \textbf{PEC} \> Probabilistic error cancellation \\
+        \textbf{PEC} \> Probabilistic Error Cancellation \\
         \textbf{PG} \> Phosphatidylglycerol \\
         \textbf{PME} \> Particle Mesh Ewald \\
         \textbf{PMF} \> Potential of Mean Force \\
@@ -405,7 +410,7 @@
         \textbf{SPSA} \> Simultaneous Perturbation Stochastic Approximation \\
         \textbf{T} \> Threonine \\
         \textbf{TFE} \> 2,2,2-Trifluoroethanol \\
-        \textbf{UA} \> united-atom \\
+        \textbf{UA} \> United-Atom \\
         \textbf{US} \> Umbrella Sampling \\
         \textbf{V} \> Valine \\
         \textbf{vdW} \> Van der Waals \\
@@ -420,13 +425,14 @@
 \end{flushleft}
 
 %% Summary
-
+\cleardoublepage
 \include{General_Sections/Summary}
 
 % Preface
+\cleardoublepage
 \include{General_Sections/Preface}
 
-\clearpage
+\cleardoublepage
 \pagenumbering{arabic}
 
 % Introduction
@@ -453,7 +459,7 @@
 % References
 \chapter{References}
 \chapterquote{``Everyone, please! Share your energy with me!''}{--- Son Goku, Dragon Ball Z}
-\newpage
+\cleardoublepage
 
 \printbibliography[heading=none]
 

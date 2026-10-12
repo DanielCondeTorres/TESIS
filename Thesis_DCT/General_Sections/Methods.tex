@@ -1,7 +1,7 @@
-\chapter{Materials and methods}\label{methods}
+\chapter{Materials and Methods}\label{methods}
 \chapterquote{"My needle is not just a weapon; it is a tool of restoration. I will stitch this broken world back together, or I will watch it unravel entirely."}{--- Hornet (Hollow Knight: Silksong)}
 
-\newpage
+\cleardoublepage
 
 With the main objectives of this work in mind, the present chapter provides a description of the computational methods employed throughout this thesis. It begins with an overview of molecular dynamics (MD) simulations, the primary simulation technique used to generate and analyze the trajectories under study. This is followed by a summary of the analytical tools used to interpret the resulting data. The chapter then turns from classical molecular-dynamics simulations to quantum-computing (QC) approaches. This thesis evaluates, as a proof of concept, whether selected peptide-folding and sequence-design problems can be formulated and explored using currently available quantum algorithms and hardware or simulators. Together, these approaches provide the framework for the conformational sampling and analysis presented in the following sections.
 
@@ -18,7 +18,7 @@ All simulations were performed using Groningen MAchine for Chemical Simulations 
 
 \subsection{Foundations and integration}
 
-Standard MD is grounded in Newton's equations of motion~\cite{leyesnewton}, which form the foundation of classical mechanics. The term \emph{classical} signifies that quantum effects, such as those governing electronic dynamics, are not treated explicitly. This pragmatic approach relies on the Born–Oppenheimer approximation, according to which nuclear and electronic motion can be treated separately. It is therefore assumed that the electron clouds adjust their dynamics instantly when the atomic positions change, and that they always remain in the ground state~\cite{born1927quantentheorie}\footnote{Nevertheless, the MD framework can be extended beyond classical empirical potentials; when chemical reactivity or explicit electronic structures are required~\cite{vennelakanti2022harder, ahmadi2018multiscale}, methodologies such as \emph{ab initio} Molecular Dynamics~\cite{car1985unified} or hybrid QM/MM~\cite{WARSHEL1976227} schemes are employed to evaluate the system at the quantum mechanical level.}
+Standard MD is grounded in Newton's equations of motion~\cite{leyesnewton}, which form the foundation of classical mechanics. The term \emph{classical} signifies that quantum effects, such as those governing electronic dynamics, are not treated explicitly. This pragmatic approach relies on the Born–Oppenheimer approximation, according to which nuclear and electronic motion can be treated separately. It is therefore assumed that the electron clouds adjust their dynamics instantly when the atomic positions change, and that they always remain in the ground state~\cite{born1927quantentheorie}\footnote{Nevertheless, the MD framework can be extended beyond classical empirical potentials; when chemical reactivity or explicit electronic structures are required~\cite{vennelakanti2022harder, ahmadi2018multiscale}, methodologies such as \emph{ab initio} molecular dynamics~\cite{car1985unified} or hybrid QM/MM~\cite{WARSHEL1976227} schemes are employed to evaluate the system at the quantum mechanical level.}
 
 Through this approximation, the inherently complex quantum mechanical problem is effectively reduced to the time evolution of a system of \(N\) classical particles. Nevertheless, obtaining an exact analytical solution for the motion of these nuclei remains impossible, as no general closed-form analytical solution exists for a system of \(N \geq 3\) interacting particles. This challenge, known as the \emph{N-body problem}, has been extensively studied since Isaac Newton first formulated it in the 17th century in the context of celestial mechanics. The same limitation applies to molecular systems composed of \(N\) interacting particles~\cite{n-body}.
 
@@ -101,7 +101,7 @@ By structuring the integration in this staggered manner, the leap-frog scheme av
 
 The selection of the integration time step is a critical factor governing the computational efficiency, numerical stability, and accuracy of MD simulations. Since the computational cost required to simulate a trajectory of a given physical duration increases as the time step decreases, using the largest stable $\Delta t$ is highly desirable~\cite{Conde2022}. However, the maximum allowable time step is constrained by the highest-frequency degrees of freedom in the system. To avoid numerical instability and limit integration errors, the time step must be sufficiently smaller than the period of the fastest internal motion, which typically corresponds to bond-stretching vibrations involving hydrogen atoms. Consequently, all-atom molecular systems without constraints typically require time steps of approximately 1~fs or smaller~\cite{Feenstra1999,Conde2022}.
 
-To overcome this limitation and enable the use of larger integration time steps, constraint algorithms are routinely employed to remove selected high-frequency bond vibrations from the explicitly integrated degrees of freedom. In all-atom simulations, this commonly allows a time step of 2~fs to be employed. The SHAKE algorithm~\cite{SH2,shake_algorithm} was one of the earliest iterative methods developed to satisfy prescribed distance constraints. In modern GROMACS simulations, the parallel Linear Constraint Solver (LINCS) algorithm~\cite{lincs_algorithm} is widely used because of its computational efficiency and suitability for parallel implementations. Rather than iteratively solving the constrained equations of motion, LINCS determines the required corrections through a matrix-based linear constraint formulation. Additionally, because water molecules constitute a substantial fraction of the particles in biological systems, the analytical SETTLE algorithm~\cite{settle_algorithm} is specifically designed to enforce the rigid geometry of common water models, providing an efficient treatment of water constraints.
+To overcome this limitation and enable the use of larger integration time steps, constraint algorithms are routinely employed to remove selected high-frequency bond vibrations from the explicitly integrated degrees of freedom. In all-atom simulations, this commonly allows a time step of 2~fs to be employed. The SHAKE algorithm~\cite{SH2,shake_algorithm} was one of the earliest iterative methods developed to satisfy prescribed distance constraints. In modern GROMACS simulations, the parallel linear constraint solver (LINCS) algorithm~\cite{lincs_algorithm} is widely used because of its computational efficiency and suitability for parallel implementations. Rather than iteratively solving the constrained equations of motion, LINCS determines the required corrections through a matrix-based linear constraint formulation. Additionally, because water molecules constitute a substantial fraction of the particles in biological systems, the analytical SETTLE algorithm~\cite{settle_algorithm} is specifically designed to enforce the rigid geometry of common water models, providing an efficient treatment of water constraints.
 
 In the absence of external coupling, the underlying Newtonian equations of motion conserve the total energy of an isolated system. For a system with a fixed number of particles ($N$) and volume ($V$), the resulting dynamics therefore correspond to the microcanonical (\textit{NVE}) ensemble. In practice, however, numerical integration introduces small deviations from exact energy conservation, whose magnitude depends on the integration scheme and time step. Nevertheless, most biological processes in nature and experiments in the laboratory occur under approximately constant temperature ($T$) and/or pressure ($P$). Consequently, biomolecular simulations are frequently performed in the canonical (\textit{NVT}) or isothermal-isobaric (\textit{NPT}) ensembles~\cite{Frenkel2023,schlick2010molecular}. To reproduce these thermodynamic conditions, additional algorithms are introduced to couple the system to thermal and/or pressure reservoirs. Algorithms that regulate pressure are referred to as \textit{barostats}. They modify the dimensions and, consequently, the volume of the simulation cell according to the instantaneous pressure and the desired reference pressure. Several barostats are available for this purpose, including the stochastic cell-rescaling approach~\cite{CRB}. However, in the present work, only the Berendsen~\cite{BerendsenB} and Parrinello--Rahman~\cite{Parrinello1981} barostats were employed sequentially during equilibration and production simulations.
 
@@ -210,7 +210,7 @@ K_{\mathrm{new}}
 = \left(\frac{K_{\mathrm{ref}}}{K}\right)K
 = K_{\mathrm{ref}}
 \end{equation}
-Thus, the instantaneous kinetic energy is forced to be identically equal to the target value at the end of every integration step. Consequently, its variance in the simulated system is zero, $\sigma_K^2=0$. A distribution with a fixed value and zero variance collapses mathematically to a Dirac delta function,
+Thus, the instantaneous kinetic energy is forced to be identically equal to the target value at the end of every integration step. Consequently, its variance in the simulated system is zero, $\sigma_K^2=0$. A distribution with a fixed value and zero variance collapses mathematically to a Dirac delta function:
 \begin{equation}
 P_{\mathrm{simulated}}(K)
 = \delta(K-K_{\mathrm{ref}})
@@ -324,7 +324,7 @@ Consequently, the \textit{v-rescale} algorithm derives a stochastic scaling fact
 
 \subsubsection{Statistical mechanics of pressure control}
 
-To understand how barostats operate, it is first necessary to define how pressure is calculated at the microscopic level. In molecular simulations using Periodic Boundary Conditions (PBCs), there are no physical walls against which particles exert force. Instead, the instantaneous pressure is calculated from the microscopic virial expression. Because interactions can contribute differently along the three spatial directions ($X$, $Y$, and $Z$), pressure is generally represented by a $3\times3$ pressure tensor, $\mathbf{P}$, which contains kinetic and virial contributions~\cite{termo_metad_presion}:
+To understand how barostats operate, it is first necessary to define how pressure is calculated at the microscopic level. In molecular simulations using periodic boundary conditions (PBCs), there are no physical walls against which particles exert force. Instead, the instantaneous pressure is calculated from the microscopic virial expression. Because interactions can contribute differently along the three spatial directions ($X$, $Y$, and $Z$), pressure is generally represented by a $3\times3$ pressure tensor, $\mathbf{P}$, which contains kinetic and virial contributions~\cite{termo_metad_presion}:
 
 \begin{equation}\label{eq:virial_tensor}
     \mathbf{P} = \frac{1}{V} \left( \underbrace{\sum_{i=1}^{N} \frac{\vec{p}_i \otimes \vec{p}_i}{m_i}}_{\text{Kinetic contribution}} - \underbrace{\sum_{i=1}^{N-1} \sum_{j=i+1}^{N} \vec{r}_{ij} \otimes \vec{f}_{ij}}_{\text{Virial contribution}} \right)
@@ -575,7 +575,7 @@ U_{\mathrm{angles}}(\theta_{ijk}) =
 
 Here, $\vec{r}_{ij}$ denotes the instantaneous distance between particles $i$ and $j$, whereas $r_{ij}^{0}$ is the corresponding equilibrium bond distance and $k_{ij}$ is the associated force constant. Similarly, $\theta_{ijk}$ is the instantaneous angle formed by particles $i$, $j$, and $k$, $\theta_{ijk}^{0}$ is its equilibrium value, and $k_{ijk}$ is the corresponding force constant. The values of these equilibrium geometries and force constants are determined by the specific force field and molecular topology.
 
-The torsional contribution accounts for the rotational degrees of freedom associated with four connected particles. A common functional form for proper dihedrals is a periodic potential,
+The torsional contribution accounts for the rotational degrees of freedom associated with four connected particles. A common functional form for proper dihedrals is a periodic potential:
 \begin{equation}
 U_{\mathrm{proper\ dihedral}}(\phi_{ijkl}) =
 k_{ijkl}
@@ -664,7 +664,7 @@ U_{\mathrm{RF}}(\vec{r}_{ij}) =
 \end{equation}
 The constant term is chosen such that the potential vanishes at the cutoff distance. In addition, the reaction-field correction causes the derivative of the potential, and therefore the force, to vanish at $r_c$. This provides a smoother truncation than a simple Coulomb cutoff.
 However, the method relies on the assumption that the environment beyond the cutoff can be represented by a homogeneous dielectric medium, which may be inappropriate for heterogeneous systems such as biological membranes~\cite{termo_metad_presion}.
-\paragraph{Ewald summation and Particle-Mesh Ewald (PME)}
+\paragraph{Ewald summation and particle-mesh Ewald (PME)}
 A more rigorous treatment of long-range electrostatics under PBCs is provided by Ewald summation. The electrostatic energy of a periodic system can be formally expressed as an infinite sum over all periodic images:
 \begin{equation}\label{eq:coulomb_periodic}
     U_{\text{Coulomb}}(\vec{r}_{ij}) = \frac{1}{4\pi\varepsilon} \sum_{\vec{n}^*} \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} \frac{q_i q_j}{\|\vec{r}_{ij} + \vec{n}\|}
@@ -685,7 +685,7 @@ Ewald summation overcomes this difficulty by introducing a Gaussian screening di
 Here, $\beta$ is a parameter that controls the width of the Gaussian charge distribution. The Ewald formulation separates the electrostatic energy into three contributions. The direct-space term decays rapidly due to the complementary error function ($\text{erfc}$), allowing it to be truncated beyond a defined real-space cutoff. The reciprocal-space term accounts for the long-range electrostatic interactions between the periodic images and is evaluated in Fourier space over the wave vectors $\vec{m}$. Finally, a self-energy correction is included to remove the artificial interaction between each charge and its own Gaussian distribution.
 
 
-The standard Ewald summation provides an accurate treatment of long-range electrostatic interactions, but its computational cost becomes limiting for large molecular systems. To overcome this limitation, the Particle Mesh Ewald (PME) method was introduced~\cite{Frenkel2023,Darden1993,pme}. In PME, the reciprocal-space contribution is calculated on a regular three-dimensional grid using Fast Fourier Transforms (FFT), which makes the calculation considerably more efficient~\cite{pme}. PME is therefore widely used in modern molecular dynamics simulations to efficiently account for long-range electrostatic interactions.
+The standard Ewald summation provides an accurate treatment of long-range electrostatic interactions, but its computational cost becomes limiting for large molecular systems. To overcome this limitation, the particle-mesh Ewald (PME) method was introduced~\cite{Frenkel2023,Darden1993,pme}. In PME, the reciprocal-space contribution is calculated on a regular three-dimensional grid using Fast Fourier Transforms (FFT), which makes the calculation considerably more efficient~\cite{pme}. PME is therefore widely used in modern molecular dynamics simulations to efficiently account for long-range electrostatic interactions.
 
 
 
@@ -736,17 +736,11 @@ Among the CG force fields developed for biomolecular simulations, the Martini fo
 \end{figure}
 
 In the peptide--membrane simulations presented in the corresponding results chapter (see Section~\ref{art:metadynamics}), the Martini 2.2 coarse-grained force field~\cite{martini2} was employed to investigate the interaction and recognition mechanisms between AMPs and different biological membrane models. The use of a CG representation was motivated by the spatial and temporal scales associated with peptide--membrane recognition, which require extensive sampling and would therefore be computationally demanding with fully atomistic models. The reduced number of interaction sites and degrees of freedom substantially lowers the computational cost, making longer trajectories and larger membrane systems accessible.
-The integration timestep in MD simulations is constrained by the fastest motions represented in the model, particularly high-frequency bond vibrations involving hydrogen atoms in atomistic descriptions~\cite{Feenstra1999}. Because these atomistic degrees of freedom are not explicitly represented in Martini, substantially larger integration timesteps can be used than in conventional AA-MD. For Martini 2.2, timesteps of 20--30~fs can be employed under appropriate simulation conditions, compared with the $\sim$2~fs commonly used in conventional AA-MD. This combination of reduced resolution and larger integration timesteps increases computational efficiency and facilitates simulations on the microsecond timescale.
-Despite these advantages, conventional CG-MD may still be insufficient to efficiently sample rare peptide--membrane recognition events separated by free-energy barriers. To enhance sampling of these transitions, metadynamics was therefore combined with the CG-MD simulations. This approach promotes transitions between relevant conformational and configurational states and enables the reconstruction of the associated free-energy landscapes, providing a framework to characterize the energetics and specificity of peptide--membrane interactions.
+The integration timestep in MD simulations is constrained by the fastest motions represented in the model, particularly high-frequency bond vibrations involving hydrogen atoms in atomistic descriptions~\cite{Feenstra1999}. Because these atomistic degrees of freedom are not explicitly represented in Martini, substantially larger integration timesteps can be used than in conventional AA-MD. For Martini 2.2, timesteps of 20--30~fs can be employed under appropriate simulation conditions, compared with the $\sim$2~fs commonly used in conventional AA-MD~\cite{DANI_METADINAMICA,martini2,Conde2022}. This combination of reduced resolution and larger integration timesteps increases computational efficiency and facilitates simulations on the microsecond timescale.
+Despite these advantages, conventional CG-MD may still be insufficient to efficiently sample rare peptide--membrane recognition events separated by free-energy barriers. To enhance sampling of these transitions, metadynamics was therefore combined with the CG-MD simulations. This approach promotes transitions between relevant conformational and configurational states and enables the reconstruction of the associated free-energy landscapes, providing a framework to characterize the energetics and specificity of peptide--membrane interactions~\cite{limitaciones_md,DANI_METADINAMICA}.
 
-
-
-
-
-
-
-
-
+\vspace*{\fill}
+\clearpage
 
 \subsection{Metadynamics and free energy analysis}
 
@@ -861,7 +855,7 @@ F(\vec{s}) = -k_{\mathrm{B}}T\ln P(\vec{s}) + C
 \end{equation}
 where $C$ is an arbitrary additive constant. By continuously modifying the sampling distribution through the accumulated bias, MetaD reduces the probability of repeatedly visiting already sampled regions and promotes exploration of higher free-energy regions.
 
-Under the assumption that the selected CVs provide a suitable description of the slow degrees of freedom and that the bias is deposited sufficiently slowly, the accumulated bias approaches the negative of the underlying free-energy surface in CV space. In the long-time limit,
+Under the assumption that the selected CVs provide a suitable description of the slow degrees of freedom and that the bias is deposited sufficiently slowly, the accumulated bias approaches the negative of the underlying free-energy surface in CV space. In the long-time limit:
 \begin{equation}
 V(\vec{s},t\rightarrow\infty)
 \approx
@@ -879,9 +873,9 @@ Consequently, the biased free-energy landscape becomes approximately flat along 
 
 
 
-\subsubsection{Well-Tempered metadynamics}
+\subsubsection{Well-tempered metadynamics}
 
-In standard metadynamics, Gaussian bias potentials of fixed height are continuously deposited along the selected collective variables (CVs), progressively discouraging the system from revisiting previously sampled regions of the CV space. This promotes the exploration of configurations separated by free-energy barriers. However, the continuous deposition of Gaussians can lead to persistent fluctuations in the accumulated bias and does not result in the same asymptotic behavior as Well-Tempered Metadynamics (WTMetaD).
+In standard metadynamics, Gaussian bias potentials of fixed height are continuously deposited along the selected CVs, progressively discouraging the system from revisiting previously sampled regions of the CV space. This promotes the exploration of configurations separated by free-energy barriers. However, the continuous deposition of Gaussians can lead to persistent fluctuations in the accumulated bias and does not result in the same asymptotic behavior as well-tempered metadynamics (WTMetaD).
 
 WTMetaD introduces a bias-dependent scaling of the Gaussian height, such that the magnitude of newly deposited Gaussians decreases as the bias accumulates~\cite{Barducci2008}. The height of a Gaussian deposited at time $t=k\tau$ is given by:
 
@@ -891,7 +885,7 @@ W (k \tau ) = W_0 \exp \left( -\frac{V(\vec{s}(\vec{q}(k \tau)),k \tau)}{k_B\Del
 
 where $W_0$ is the initial Gaussian height, $V(\vec{s},t)$ is the accumulated bias potential, $k_B$ is the Boltzmann constant, and $\Delta T$ is a parameter controlling the rate at which the Gaussian height decreases.
 
-The degree of tempering is commonly expressed through the bias factor $\gamma$,
+The degree of tempering is commonly expressed through the bias factor $\gamma$:
 
 \begin{equation}
 \gamma
@@ -941,118 +935,64 @@ These weights allow observables to be estimated from the biased trajectory while
 
 \subsubsection{Selection and formulation of collective variables}
 
-The success of an enhanced sampling calculation depends critically on the choice of collective variables (CVs). Ideally, the selected CVs should capture the slow or otherwise relevant degrees of freedom associated with the transitions between the metastable states of interest. An inappropriate choice of CVs may result in inefficient sampling or hinder the reconstruction of the underlying free-energy landscape~\cite{Bussi2020}. In the study of AMP--membrane interactions, CVs are commonly defined as geometric descriptors of the association and orientation of the peptide relative to the membrane. For example, peptide--membrane distance and orientational variables such as tilt or rotation angles can be used to characterize the main degrees of freedom involved in membrane recognition and insertion~\cite{DANI_METADINAMICA}.
+The success of an enhanced sampling calculation depends critically on the choice of CVs. Ideally, the selected CVs should capture the slow or otherwise relevant degrees of freedom associated with the transitions between the metastable states of interest. An inappropriate choice of CVs may result in inefficient sampling or hinder the reconstruction of the underlying free-energy landscape~\cite{Bussi2020}. In the study of AMP--membrane interactions, CVs are commonly defined as geometric descriptors of the association and orientation of the peptide relative to the membrane~\cite{DANI_METADINAMICA}.
 
-\paragraph{Geometrical framework of the peptide--membrane system}
+To characterize this peptide--membrane association, the system is described geometrically in a three-dimensional Cartesian coordinate system, with the $z$-axis defined as the normal to the membrane plane. The full CV space is defined by three coordinates (see Section \ref{art:metadynamics}):
+\begin{equation}
+\left(D_z, \theta, \phi\right)
+\end{equation}
+which capture the peptide's displacement along the membrane normal, its inclination relative to the membrane, and its rotation around its longitudinal axis, respectively. 
 
-To define the CVs used to characterize peptide--membrane association, the system is described geometrically in a three-dimensional Cartesian coordinate system, with the $z$-axis defined as the normal to the membrane plane. The peptide and membrane are represented by their respective centers of mass (COM), together with vectors describing the orientation of the peptide relative to the membrane.
+The orientation of a peptide typically requires three rotational coordinates: the tilt angle, the internal rotation, and the azimuthal angle within the membrane plane (Figure \ref{fig:eulers_angles}). However, for a homogeneous and laterally isotropic membrane, a global rotation of the system within the membrane plane does not change the relative membrane--peptide configuration. Therefore, the azimuthal coordinate does not provide a fixed reference and is not included as a CV, leaving the orientational state fully captured by $\theta$ and $\phi$. The mathematical formulation of these three selected variables is detailed below.
 
-\textbf{Distance and insertion depth.} Let $\vec{R}_{\mathrm{mem}}$ and $\vec{R}_{\mathrm{pep}}$ denote the centers of mass of the membrane and peptide, respectively. For a set of particles with masses $m_i$ and positions $\vec{r}_i$, the center of mass is given by:
+\paragraph{Translational coordinate: Distance and insertion depth ($D_z$)} 
 
+The peptide and membrane are first represented by their respective centers of mass (COM). Let $\vec{R}_{\mathrm{mem}}$ and $\vec{R}_{\mathrm{pep}}$ denote the COMs of the membrane and peptide. For a set of particles with masses $m_i$ and positions $\vec{r}_i$, the COM is given by:
 \begin{equation}
 \vec{R}_{\mathrm{mem}} = \frac{1}{M_{\mathrm{mem}}} \sum_{i\in\mathrm{mem}} m_i\vec{r}_i,
 \qquad
 \vec{R}_{\mathrm{pep}} = \frac{1}{M_{\mathrm{pep}}} \sum_{j\in\mathrm{pep}} m_j\vec{r}_j
 \end{equation}
+where $M_{\mathrm{mem}}$ and $M_{\mathrm{pep}}$ are the corresponding total masses. 
 
-where:
-
-\begin{equation}
-M_{\mathrm{mem}}=\sum_{i\in\mathrm{mem}}m_i,
-\qquad
-M_{\mathrm{pep}}=\sum_{j\in\mathrm{pep}}m_j
-\end{equation}
-
-are the corresponding total masses. The peptide--membrane separation vector is then defined as:
-
-\begin{equation}
-\vec{D} = \vec{R}_{\mathrm{pep}} - \vec{R}_{\mathrm{mem}}
-\end{equation}
-
-The component of this vector along the membrane normal,
-
+The peptide--membrane separation vector is defined as $\vec{D} = \vec{R}_{\mathrm{pep}} - \vec{R}_{\mathrm{mem}}$. While the Euclidean distance $D = ||\vec{D}|| = \sqrt{D_x^2+D_y^2+D_z^2}$ describes the overall separation, we use the component of this vector along the membrane normal to specifically characterize the relative displacement:
 \begin{equation}
 D_z = \vec{D}\cdot\hat{z}
 \end{equation}
+For a membrane lying approximately in the $xy$ plane, $D_z$ provides a direct measure of the peptide's approach towards and displacement across the bilayer along the principal insertion direction.
 
-provides a measure of the peptide's position along the membrane-normal direction and is therefore used as a CV for the translational component of membrane association. The corresponding Euclidean distance between the two centers of mass is:
+\paragraph{Orientational coordinates: Tilt ($\theta$) and internal rotation ($\phi$)}
 
+The orientation of the peptide relative to the membrane is initially characterized by an internal peptide axis defined from the COMs of the N- and C-terminal residues ($\vec{N} = \vec{r}_{\mathrm{N-term}}$ and $\vec{C} = \vec{r}_{\mathrm{C-term}}$). The normalized peptide axis is:
 \begin{equation}
-D = ||\vec{D}|| = \sqrt{D_x^2+D_y^2+D_z^2}
+\hat{h} = \frac{\vec{C}-\vec{N}}{||\vec{C}-\vec{N}||}
 \end{equation}
 
-While $D$ describes the overall separation between the peptide and membrane COMs, $D_z$ specifically characterizes their relative displacement along the membrane normal. For a membrane lying approximately in the $xy$ plane, this coordinate provides a direct measure of the peptide's approach towards and displacement across the bilayer along the principal insertion direction.
-
-\paragraph{Peptide orientation and tilt angle}
-
-The orientation of the peptide relative to the membrane is characterized by an internal peptide axis defined from the centers of mass of the N- and C-terminal residues. Let $\vec{N}$ and $\vec{C}$ denote these positions,
-
+The tilt angle $\theta$ is defined as the angle between the peptide axis and the membrane normal $\hat{z}$:
 \begin{equation}
-\vec{N} = \vec{r}_{\mathrm{N-term}},
-\qquad
-\vec{C} = \vec{r}_{\mathrm{C-term}}
+\theta = \arccos\left(\hat{h}\cdot\hat{z}\right)
 \end{equation}
+Thus, $\theta=0^\circ$ corresponds to an orientation parallel to the membrane normal, whereas $\theta=90^\circ$ corresponds to an orientation parallel to the membrane plane.
 
-The peptide axis is then defined as:
-
-\begin{equation}
-\vec{h} = \vec{C}-\vec{N},
-\qquad
-\hat{h} = \frac{\vec{h}}{||\vec{h}||}
-\end{equation}
-
-The \textbf{tilt angle} $\theta$ is defined as the angle between the peptide axis and the membrane normal $\hat{z}$:
-
-\begin{equation}
-\theta =
-\arccos\left(\hat{h}\cdot\hat{z}\right)
-\end{equation}
-
-Thus, $\theta=0^\circ$ corresponds to an orientation in which the peptide axis is parallel to the membrane normal, whereas $\theta=90^\circ$ corresponds to an orientation in which the peptide axis lies parallel to the membrane plane. In this definition, $\theta$ characterizes the inclination of the peptide with respect to the membrane and therefore provides the principal rotational coordinate associated with its orientation.
-
-\paragraph{Internal rotation around the peptide axis}
-
-The tilt angle alone does not fully specify the orientation of an elongated peptide. In particular, two peptides with the same $\theta$ can differ in the orientation of their side-chain distribution around the longitudinal axis. To describe this degree of freedom, an internal rotation angle $\phi$ is introduced.
-
-A molecular reference vector $\hat{\mu}$ is first defined from the peptide backbone and projected onto the plane perpendicular to the peptide axis,
-
+Since the tilt angle alone does not fully specify the orientation of the side-chain distribution around the longitudinal axis, an internal rotation angle $\phi$ is introduced. A molecular reference vector $\hat{\mu}$ is first defined from the peptide backbone and projected onto the plane perpendicular to the peptide axis:
 \begin{equation}
 \hat{\mu}_{\perp} = \frac{ \hat{\mu}-(\hat{\mu}\cdot\hat{h})\hat{h} }{ \left| \hat{\mu}-(\hat{\mu}\cdot\hat{h})\hat{h} \right| }
 \end{equation}
 
-A reference direction within the plane perpendicular to $\hat{h}$ is defined using the membrane normal, and a second orthogonal direction is obtained as (based on the definition by Esteban-Martín and Salgado~\cite{ESTEBANMARTIN20074278}):
-
-
+Based on the definition by Esteban-Martín and Salgado~\cite{ESTEBANMARTIN20074278}, a reference direction within the plane perpendicular to $\hat{h}$ is obtained using the membrane normal:
 \begin{equation}
 \hat{t} = \hat{h}\times \frac{ \hat{z}\times\hat{h} }{ |\hat{z}\times\hat{h}| }
 \end{equation}
 
-
-The internal rotation angle can then be expressed using the two components of $\hat{\mu}_{\perp}$ in this local reference frame ((Figure \ref{fig:eulers_angles})):
- \begin{equation}
+The internal rotation angle can then be expressed using the two components of $\hat{\mu}_{\perp}$ in this local reference frame (Figure \ref{fig:eulers_angles}):
+\begin{equation}
 \phi = \mathrm{sgn}\left( \hat{h} \cdot (\hat{t} \times \hat{\mu}_\perp) \right) \cdot \arccos\left( \hat{\mu}_\perp \cdot \hat{t} \right)
 \end{equation}
-where the sign correction ensures a continuous mapping of the full $360^\circ$ rotation. Periodic boundary conditions are taken into account when constructing all position vectors involved in these calculations.
-
-The reference frame becomes singular when $\hat{h}$ is parallel to $\hat{z}$, since $|\hat{z}\times\hat{b}|=0$. This corresponds to the limiting case $\theta=0^\circ$. In practice, configurations approaching this singularity are handled by imposing a minimum norm threshold when constructing the local frame.
-
-\paragraph{Relevant orientational degrees of freedom}
-
-The orientation of the peptide with respect to the membrane can be described by three rotational coordinates. The tilt angle $\theta$ specifies the inclination of the peptide axis relative to the membrane normal, while $\phi$ specifies the rotation of the molecular structure around that axis. A third angle would describe the azimuthal direction of the peptide axis within the membrane plane (Figure \ref{fig:eulers_angles}).
-
-For the present system, this latter coordinate is not included as a collective variable because the membrane plane does not provide a fixed in-plane reference direction for the peptide. In particular, for a homogeneous and laterally isotropic membrane, a global rotation of the system within the membrane plane does not change the relative membrane--peptide configuration. The relevant orientational information can therefore be represented by the tilt and internal rotation angles.
-
-Together with the translational coordinate $D_z$, the CV space used to characterize peptide--membrane association is therefore defined by (see Section \ref{art:metadynamics}):
-
-\begin{equation}
-\left(D_z,\theta,\phi\right)
-\end{equation}
-
-which captures the peptide displacement along the membrane normal, its inclination relative to the membrane, and its rotation around its longitudinal axis. These coordinates provide a reduced geometrical description of the principal translational and orientational changes involved in peptide association with the membrane.
-
+where the sign correction ensures a continuous mapping of the full $360^\circ$ rotation. Periodic boundary conditions are taken into account when constructing all position vectors. The reference frame becomes singular when $\hat{h}$ is parallel to $\hat{z}$ ($\theta=0^\circ$); in practice, configurations approaching this singularity are handled by imposing a minimum norm threshold when constructing the local frame.
 
 \begin{figure}[!ht]
     \centering
+    \vspace*{-2.5cm}
     \includesvg[width=0.75\linewidth]{General_Sections/Figures/helix_geometry.svg}
     \caption{Definition of the generalized coordinates $q$ for a helical peptide in a 3-D coordinate system.
     The peptide (represented by the blue helix) is modeled as a rigid body whose configuration is fully described by a set of generalized coordinates $q \in \mathbb{R}^6$. This set comprises three translational degrees of freedom, $(x, y, z)$, and three rotational degrees of freedom, $(\psi, \theta, \phi)$, corresponding to the Euler angles. 
@@ -1067,13 +1007,13 @@ which captures the peptide displacement along the membrane normal, its inclinati
 
 A free-energy surface (FES) obtained from multiple collective variables can be projected onto a lower-dimensional space when only a subset of the variables is required for a particular analysis. Such a projection must account for the statistical weight associated with the degrees of freedom that are integrated out. Consequently, a thermodynamic projection cannot, in general, be obtained by taking a cross-section of the original FES or by selecting the minimum-energy value along the discarded coordinate.
 
-For a two-dimensional FES $F(s_1,s_2)$, the corresponding equilibrium probability density in the collective-variable space is related to the free energy through the Boltzmann relation,
+For a two-dimensional FES $F(s_1,s_2)$, the corresponding equilibrium probability density in the collective-variable space is related to the free energy through the Boltzmann relation:
 
 \begin{equation}
 F(s_1,s_2) = -k_B T \ln P(s_1,s_2) + C
 \end{equation}
 
-where $k_B$ is the Boltzmann constant, $T$ is the temperature, and $C$ is an arbitrary additive constant. Equivalently,
+where $k_B$ is the Boltzmann constant, $T$ is the temperature, and $C$ is an arbitrary additive constant. Equivalently:
 
 \begin{equation}
 P(s_1,s_2)
@@ -1101,13 +1041,13 @@ P(s_1)
 ds_2
 \end{equation}
 
-The corresponding one-dimensional free-energy profile is then obtained from the marginal probability,
+The corresponding one-dimensional free-energy profile is then obtained from the marginal probability:
 
 \begin{equation}
 F(s_1) = -k_B T\ln P(s_1)+C'
 \end{equation}
 
-or, equivalently,
+or, equivalently:
 
 \begin{equation}
 F(s_1) = -k_B T \ln \left[ \int \exp\left( -\frac{F(s_1,s_2)}{k_B T} \right) ds_2 \right] +C''
@@ -1137,7 +1077,7 @@ Here, \texttt{--idw s1} specifies $s_1$ as the variable retained in the projecte
 
 The FES obtained from enhanced-sampling simulations provides a description of the relative stability of the peptide configurations sampled along the selected collective variables. To quantify the thermodynamic affinity of a peptide for a membrane and to facilitate comparison between different membrane models, a standard Gibbs free energy of binding, $\Delta G^0$, can be obtained by integrating the corresponding potential of mean force (PMF) and applying a standard-state correction~\cite{Woo2005}.
 
-From statistical thermodynamics, the probability of observing a microscopic state with energy $W$ at temperature $T$ is proportional to its Boltzmann factor,
+From statistical thermodynamics, the probability of observing a microscopic state with energy $W$ at temperature $T$ is proportional to its Boltzmann factor:
 
 \begin{equation}
 p \propto e^{-\beta W}
@@ -1154,7 +1094,7 @@ e^{-\beta W(\vec{r},\Upsilon)}
 d\vec{r},d\Upsilon
 \end{equation}
 
-The partition coefficient $\kappa$ between the bound ($b$) and free ($f$) states is defined as the ratio of their probabilities per unit volume,
+The partition coefficient $\kappa$ between the bound ($b$) and free ($f$) states is defined as the ratio of their probabilities per unit volume:
 
 \begin{equation}
 \kappa
@@ -1164,7 +1104,7 @@ The partition coefficient $\kappa$ between the bound ($b$) and free ($f$) states
 \frac{q_b/V_b}{q_f/V_f}
 \end{equation}
 
-For the peptide--membrane system considered here, the PMF is projected onto the membrane-normal coordinate $z$, with the bulk region defined such that the peptide--membrane interaction is negligible beyond a distance $\lambda$. Under this one-dimensional approximation, the partition coefficient is obtained from the Boltzmann-weighted integral of the PMF,
+For the peptide--membrane system considered here, the PMF is projected onto the membrane-normal coordinate $z$, with the bulk region defined such that the peptide--membrane interaction is negligible beyond a distance $\lambda$. Under this one-dimensional approximation, the partition coefficient is obtained from the Boltzmann-weighted integral of the PMF:
 
 \begin{equation}
 \kappa
@@ -1312,7 +1252,7 @@ This procedure accounts for the temporal correlations present in MD trajectories
 
 
 \subsection{Principal component analysis}
-Principal Component Analysis (PCA) is a fundamental statistical method in multivariate analysis that performs a linear transformation of the coordinate system. From a mathematical perspective, PCA is a change of basis that maps the data from its original high-dimensional space to a new orthogonal coordinate system whose axes are ordered according to the amount of variance they capture.
+Principal component analysis (PCA) is a fundamental statistical method in multivariate analysis that performs a linear transformation of the coordinate system. From a mathematical perspective, PCA is a change of basis that maps the data from its original high-dimensional space to a new orthogonal coordinate system whose axes are ordered according to the amount of variance they capture.
 Let us consider a data set consisting of $n$ observations and $d$ variables, represented by a data matrix $\mathbf{X} \in \mathbb{R}^{n \times d}$. To ensure that the covariance matrix describes the fluctuations around the mean, the data are first centered such that each variable has zero mean:
 \begin{equation}
 [\mathbf{X}]_{ij} \leftarrow [\mathbf{X}]_{ij} - \bar{x}_j
@@ -1337,7 +1277,7 @@ The original data can then be projected onto the principal directions according 
 \begin{equation}
 \mathbf{Y} = \mathbf{X}\mathbf{V}
 \end{equation}
-The columns of $\mathbf{Y}$ are the principal component scores, representing the coordinates of the observations in the new basis. Because the covariance matrix is diagonal in this basis, these projected variables are mutually uncorrelated. The eigenvectors are conventionally ordered according to decreasing eigenvalue,
+The columns of $\mathbf{Y}$ are the principal component scores, representing the coordinates of the observations in the new basis. Because the covariance matrix is diagonal in this basis, these projected variables are mutually uncorrelated. The eigenvectors are conventionally ordered according to decreasing eigenvalue:
 \begin{equation}
 \lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_d
 \end{equation}
@@ -1424,13 +1364,20 @@ A central computational challenge in the study and design of antimicrobial pepti
 The difficulty of exploring such conformational spaces is commonly illustrated by the Levinthal paradox~\cite{Levinthal_paradox,Levinthal_paradox_2}. An exhaustive and unbiased sampling of all possible conformations would require an astronomically large number of configurations, incompatible with the timescales observed for protein and peptide folding. The resolution of this apparent paradox is that molecular folding does not proceed through a random enumeration of all possible conformations. Instead, the physical interactions between residues constrain the accessible conformational pathways and give rise to a highly non-uniform energy landscape~\cite{Levinthal_paradox,robert2021resource,Levinthal_paradox_2}. Nevertheless, identifying the relevant low-energy states and characterizing the transitions between them remains computationally challenging, particularly when several slow degrees of freedom and environmental interactions contribute to the dynamics.
 
 
-\subsection{Computational challenges and the NISQ era}
+\subsection{Computational challenges and the noisy intermediate-scale quantum (NISQ) era}
 The computational complexity of biomolecular optimization can also be considered from the perspective of formal complexity theory. Protein folding and related structure-prediction problems have been shown to be computationally difficult under several simplified formulations, including lattice models and contact-map representations~\cite{robert2021resource}. These results should not be interpreted as a direct proof that continuous molecular dynamics is NP-hard. Rather, they illustrate the combinatorial nature of simplified formulations of the underlying optimization problem. In practical molecular simulations, the main difficulty arises from the combination of a large configuration space, complex energy landscapes, and the computational cost required to sample them adequately.
+
 Machine-learning (ML) methods provide an alternative strategy by learning relationships between sequence, structure, and experimentally or computationally derived properties. AlphaFold, for example, demonstrated that deep-learning models can predict protein structures with high accuracy for many classes of proteins~\cite{Jumper2021}. Such approaches, however, primarily target structure prediction rather than explicit simulation of the physical pathways connecting conformational states. Consequently, they do not directly provide molecular free-energy landscapes or dynamical trajectories, and their treatment of environment-dependent interactions depends on the information represented in the model and its training data. These considerations are particularly relevant for peptide--membrane systems, where lipid composition, interfacial environment, and conformational transitions can play a central role~\cite{PROTEINMPNN,ROSETTA,Goverde2024,dolorfino2024,platform_ia_2,articulo_limitacion_ia}.
-ML-based approaches have also been applied to the exploration and optimization of peptide sequence space. For example, ApexGO combines generative modelling with Bayesian optimization to identify peptide sequences with predicted improvements in antimicrobial activity~\cite{Torres2026}. In this framework, sequence optimization is driven by a learned predictor of minimum inhibitory concentration rather than by an explicit physical energy function. Consequently, the optimization is constrained by the properties represented in the predictor and by the distribution of sequences and experimental conditions available to the underlying model~\cite{Torres2026}. This illustrates a general distinction between data-driven and physics-based approaches: ML methods can efficiently navigate large sequence spaces, whereas their predictions and optimization objectives remain dependent on the scope and assumptions of the learned models.
+ML-based approaches have also been applied to the exploration and optimization of peptide sequence space. For example, ApexGO combines generative modelling with Bayesian optimization to identify peptide sequences with predicted improvements in antimicrobial activity~\cite{Torres2026}. 
+
+In this framework, sequence optimization is driven by a learned predictor of minimum inhibitory concentration rather than by an explicit physical energy function. Consequently, the optimization is constrained by the properties represented in the predictor and by the distribution of sequences and experimental conditions available to the underlying model~\cite{Torres2026}. 
+This illustrates a general distinction between data-driven and physics-based approaches: ML methods can efficiently navigate large sequence spaces, whereas their predictions and optimization objectives remain dependent on the scope and assumptions of the learned models.
 Physics-based approaches, such as MD, explicitly evaluate molecular interactions according to a predefined molecular-mechanics force field and provide access to conformational dynamics and, with appropriate sampling methods, to thermodynamic quantities. Their applicability is nevertheless constrained by the computational cost of evaluating the potential energy and by the difficulty of sampling processes separated by high free-energy barriers or involving slow collective variables. These limitations become particularly relevant for peptide--membrane recognition, where association, reorientation, insertion, and conformational changes may occur on different timescales~\cite{computational_expensive_MD}. Thus, MD and ML provide complementary approaches: ML can efficiently explore large data-defined spaces, whereas physics-based simulations provide an explicit model of the interactions governing the sampled molecular dynamics.
+
 These complementary limitations motivate the investigation of alternative computational formulations in which selected molecular problems can be expressed as energy-based optimization problems. QC provides a framework for representing and manipulating such optimization problems using quantum states and quantum operations. In an $N$-qubit system, the state is represented in a $2^N$-dimensional Hilbert space~\cite{nielsen2010quantum,robert2021resource}. This exponential state-space dimension, however, does not imply that all $2^N$ amplitudes can be directly accessed or that every problem formulated on a quantum computer obtains a computational advantage. Any potential advantage depends on the specific encoding, quantum algorithm, cost function, and measurement strategy~\cite{nielsen2010quantum,preskill1998quantum}.
-The present work is situated within the Noisy Intermediate-Scale Quantum (NISQ) era, in which quantum processors operate with limited numbers of noisy qubits and without the full fault-tolerant error correction required for large-scale quantum algorithms~\cite{preskill2018quantum}. Practical performance is therefore affected by hardware noise, qubit connectivity, gate fidelity, circuit depth, coherence times, and the number of measurements required to estimate the relevant observables~\cite{Shor1995,KITAEV20032}. Accordingly, the objective of the quantum-computing component of this work is not to establish quantum advantage, but to investigate how selected peptide-related problems can be formulated as quantum optimization problems and to assess the associated computational requirements and limitations under currently available hardware and simulation conditions.
+The present work is situated within the NISQ era, in which quantum processors operate with limited numbers of noisy qubits and without the full fault-tolerant error correction required for large-scale quantum algorithms~\cite{preskill2018quantum}. Practical performance is therefore affected by hardware noise, qubit connectivity, gate fidelity, circuit depth, coherence times, and the number of measurements required to estimate the relevant observables~\cite{Shor1995,KITAEV20032}. 
+
+Accordingly, the objective of the quantum-computing component of this work is not to establish quantum advantage, but to investigate how selected peptide-related problems can be formulated as quantum optimization problems and to assess the associated computational requirements and limitations under currently available hardware and simulation conditions.
 
 
 \subsection{Foundations of quantum information}
@@ -1621,11 +1568,11 @@ where $o_k$ denotes the measurement outcome associated with the $k$-th shot. The
 \sqrt{\frac{\mathrm{Var}(\hat{O})}{N_{\mathrm{shots}}}}
 \end{equation}
 showing that the statistical uncertainty decreases as $1/\sqrt{N_{\mathrm{shots}}}$~\cite{mcclean2016theory}. Thus, increasing the number of measurements improves the statistical precision, but does not by itself eliminate systematic errors arising from state-preparation, gate, or measurement imperfections.
-For a Hamiltonian expressed as a weighted sum of measurable operators,
+For a Hamiltonian expressed as a weighted sum of measurable operators:
 \begin{equation}
 \hat{H}=\sum_j c_j\hat{P}_j
 \end{equation}
-where $\hat{P}_j$ are typically tensor products of Pauli operators, its expectation value can be reconstructed from the individual expectation values,
+where $\hat{P}_j$ are typically tensor products of Pauli operators, its expectation value can be reconstructed from the individual expectation values:
 \begin{equation}
 \sum_j c_j\langle\hat{P}_j\rangle
 \end{equation}
@@ -1642,14 +1589,14 @@ Several physical architectures have been developed to implement qubits, each wit
 
 
 
-\subsection{Variational Quantum Algorithms}
-Variational quantum algorithms (VQAs) constitute a class of hybrid quantum--classical algorithms designed to operate on near-term quantum hardware. Rather than relying exclusively on long, fully quantum circuits, VQAs distribute the computational workload between a Quantum Processing Unit (QPU) and a classical processor. The quantum processor prepares parameterized quantum states and evaluates the corresponding objective function through measurements, while a classical optimizer updates the circuit parameters based on the measured results~\cite{preskill1998quantum}. This iterative structure allows variational algorithms to operate with circuit depths compatible with current quantum hardware, although their performance remains constrained by hardware noise, circuit depth, measurement overhead, and the efficiency of the classical optimization procedure.
+\subsection{Variational quantum algorithms}
+Variational quantum algorithms (VQAs) constitute a class of hybrid quantum--classical algorithms designed to operate on near-term quantum hardware. Rather than relying exclusively on long, fully quantum circuits, VQAs distribute the computational workload between a quantum processing unit (QPU) and a classical processor. The quantum processor prepares parameterized quantum states and evaluates the corresponding objective function through measurements, while a classical optimizer updates the circuit parameters based on the measured results~\cite{preskill1998quantum}. This iterative structure allows variational algorithms to operate with circuit depths compatible with current quantum hardware, although their performance remains constrained by hardware noise, circuit depth, measurement overhead, and the efficiency of the classical optimization procedure.
 The implementation of VQAs is facilitated by software frameworks that provide tools for quantum-circuit construction, simulation, compilation, execution, and classical optimization. In this research, two complementary frameworks were primarily employed:
 \begin{itemize}
 \item \textbf{Qiskit}~\cite{Qiskit}: an open-source quantum computing framework developed by IBM that provides tools for constructing, simulating, transpiling, and executing quantum circuits on simulators and IBM quantum hardware.
 \item \textbf{PennyLane}~\cite{pennylane}: a cross-platform framework for differentiable quantum programming that integrates quantum circuits with classical computational workflows. Its automatic-differentiation capabilities facilitate the optimization of parameterized quantum circuits using gradient-based and other classical optimization methods.
 \end{itemize}
-Within this thesis, two VQA-based approaches are considered for distinct optimization problems. The Variational Quantum Eigensolver (VQE) is employed to investigate peptide conformational optimization by encoding the corresponding energy function into a qubit Hamiltonian and minimizing its expectation value~\cite{DANI_CUANTICA}. The Quantum Approximate Optimization Algorithm (QAOA), in contrast, is employed to address discrete amino-acid sequence optimization under environment-dependent objectives~\cite{DANI_HAMILTONIAN}. Thus, VQE is used here to address an energy-minimization problem over a parameterized quantum state, whereas QAOA is used to explore a discrete combinatorial optimization landscape. The formulation, encoding strategy, ansatz, optimization procedure, and computational backend used for each problem are described separately in the corresponding results chapters (see Section~\ref{art:vqe_cesga} and \ref{art:hamiltonian}).
+Within this thesis, two VQA-based approaches are considered for distinct optimization problems. The variational quantum eigensolver (VQE) is employed to investigate peptide conformational optimization by encoding the corresponding energy function into a qubit Hamiltonian and minimizing its expectation value~\cite{DANI_CUANTICA}. The quantum approximate optimization algorithm (QAOA), in contrast, is employed to address discrete amino-acid sequence optimization under environment-dependent objectives~\cite{DANI_HAMILTONIAN}. Thus, VQE is used here to address an energy-minimization problem over a parameterized quantum state, whereas QAOA is used to explore a discrete combinatorial optimization landscape. The formulation, encoding strategy, ansatz, optimization procedure, and computational backend used for each problem are described separately in the corresponding results chapters (see Section~\ref{art:vqe_cesga} and \ref{art:hamiltonian}).
 
 
 
@@ -1667,7 +1614,7 @@ The quantum state explored during a VQA is generated by a parameterized unitary 
 \begin{equation}
 |\psi(\boldsymbol{\theta})\rangle = U(\boldsymbol{\theta})|0\rangle^{\otimes n}
 \end{equation}
-where $\boldsymbol{\theta}$ denotes the set of classical variational parameters. A commonly used circuit architecture is a layered ansatz,
+where $\boldsymbol{\theta}$ denotes the set of classical variational parameters. A commonly used circuit architecture is a layered ansatz:
 \begin{equation}
 U(\boldsymbol{\theta}) = \prod_{l=1}^{L}U_l(\boldsymbol{\theta}_l)
 \end{equation}
@@ -1690,15 +1637,15 @@ where $E_0$ denotes the exact ground-state energy. In practice, the individual e
 
 
 
-\subsubsection{The Variational Quantum Eigensolver}
-The Variational Quantum Eigensolver (VQE) is a hybrid quantum--classical algorithm designed to approximate the ground-state energy of a Hamiltonian~\cite{vqe_mejor}. Its theoretical basis is the Rayleigh--Ritz variational principle, which states that, for any normalized trial state $|\psi(\boldsymbol{\theta})\rangle$,
+\subsubsection{The variational quantum eigensolver}
+VQE is a hybrid quantum--classical algorithm designed to approximate the ground-state energy of a Hamiltonian~\cite{vqe_mejor}. Its theoretical basis is the Rayleigh--Ritz variational principle, which states that, for any normalized trial state $|\psi(\boldsymbol{\theta})\rangle$:
 \begin{equation}
 E(\boldsymbol{\theta}) = \langle\psi(\boldsymbol{\theta})|
 \hat{H}
 |\psi(\boldsymbol{\theta})\rangle
 \geq E_0
 \end{equation}
-where $E_0$ is the ground-state energy of $\hat{H}$. VQE therefore seeks the set of variational parameters $\boldsymbol{\theta}$ that minimizes the expectation value,
+where $E_0$ is the ground-state energy of $\hat{H}$. VQE therefore seeks the set of variational parameters $\boldsymbol{\theta}$ that minimizes the expectation value:
 \begin{equation}
 E_0
 \leq
@@ -1715,12 +1662,12 @@ The execution of VQE follows an iterative feedback loop between the quantum proc
 \begin{enumerate}
 \item \textbf{State preparation (QPU):} The parameterized circuit $U(\boldsymbol{\theta})$ is applied to the initial state $|0\rangle^{\otimes n}$ to prepare the trial state $|\psi(\boldsymbol{\theta})\rangle$.
 \item \textbf{Measurement (QPU):} The Pauli terms required to evaluate the Hamiltonian are measured repeatedly over a finite number of shots to estimate their expectation values.
-\item \textbf{Cost evaluation (classical):} The measured expectation values are combined with the coefficients $w_i$ to calculate the variational energy,
+\item \textbf{Cost evaluation (classical):} The measured expectation values are combined with the coefficients $w_i$ to calculate the variational energy:
 \begin{equation}
 C(\boldsymbol{\theta}) = \sum_i w_i
 \langle P_i\rangle_{\boldsymbol{\theta}}
 \end{equation}
-\item \textbf{Parameter update (classical):} A classical optimization algorithm uses the evaluated objective to determine a new parameter vector $\boldsymbol{\theta}'$. Depending on the optimization strategy, this may involve gradient-free methods such as the Constrained Optimization BY Linear Approximations (COBYLA)~\cite{COBYLA} or the Simultaneous Perturbation Stochastic Approximation (SPSA)~\cite{SPSA}, or population-based methods such as differential evolution.
+\item \textbf{Parameter update (classical):} A classical optimization algorithm uses the evaluated objective to determine a new parameter vector $\boldsymbol{\theta}'$. Depending on the optimization strategy, this may involve gradient-free methods such as the constrained optimization by linear approximations (COBYLA)~\cite{COBYLA} or the simultaneous perturbation stochastic approximation (SPSA)~\cite{SPSA}, or population-based methods such as differential evolution \cite{DE}.
 \item \textbf{Iteration:} The updated parameters are returned to the quantum processor, and the procedure is repeated until the selected convergence criterion is satisfied.
 \end{enumerate}
 The VQE procedure can therefore be viewed as an iterative optimization in which the quantum processor evaluates the energy associated with the current trial state, while the classical optimizer searches for the parameter vector that minimizes this energy. In the ideal case, convergence to the global minimum yields the ground-state energy of the Hamiltonian, provided that the chosen ansatz is capable of representing the corresponding ground state.
@@ -1737,8 +1684,8 @@ The VQE procedure can therefore be viewed as an iterative optimization in which 
 
 \subsection{Combinatorial optimization on quantum devices}
 While variational methods such as VQE are naturally formulated as energy-minimization problems over quantum states, many problems in computational biology involve discrete decision variables. Sequence design is one such example: at each position, a finite set of amino-acid identities must be selected, resulting in a combinatorial search space whose size grows exponentially with peptide length. Quantum optimization algorithms can address such problems by encoding the discrete variables into qubits and expressing the corresponding objective function as a cost Hamiltonian.
-\subsubsection{Quadratic Unconstrained Binary Optimization (QUBO)}
-The sequence-design problems considered in this research are formulated as Quadratic Unconstrained Binary Optimization (QUBO) problems~\cite{qubo_2}. A QUBO consists of minimizing a quadratic function of binary variables $x_i\in\{0,1\}$:
+\subsubsection{Quadratic unconstrained binary optimization (QUBO)}
+The sequence-design problems considered in this research are formulated as QUBO problems~\cite{qubo_2}. A QUBO consists of minimizing a quadratic function of binary variables $x_i\in\{0,1\}$:
 \begin{equation}
 \min_{\mathbf{x}\in\{0,1\}^n} \quad \sum_i c_i x_i
 +
@@ -1779,10 +1726,10 @@ where $\lambda>0$ controls the energetic cost associated with constraint violati
 
 
 
-\subsubsection{The Quantum Approximate Optimization Algorithm}
+\subsubsection{The quantum approximate optimization algorithm}
 Once a discrete optimization problem has been expressed as a cost Hamiltonian $\hat{H}_C$, the QAOA can be used to search for low-energy computational-basis states. QAOA was introduced by Farhi, Goldstone, and Gutmann as a variational quantum algorithm for approximate combinatorial optimization~\cite{QAOA}. It constructs a parameterized quantum state by alternating the action of a cost Hamiltonian and a mixing Hamiltonian. The corresponding variational parameters are optimized classically using measurements obtained from the quantum circuit.
 \paragraph{Connection with adiabatic quantum optimization}
-The construction of QAOA is closely related to the principles of adiabatic quantum optimization. In the adiabatic approach, a quantum system is initialized in the ground state of an easily prepared Hamiltonian $\hat{H}_B$ and subsequently evolved according to a time-dependent Hamiltonian,
+The construction of QAOA is closely related to the principles of adiabatic quantum optimization. In the adiabatic approach, a quantum system is initialized in the ground state of an easily prepared Hamiltonian $\hat{H}_B$ and subsequently evolved according to a time-dependent Hamiltonian:
 \begin{equation}
 \hat{H}(t) = [1-s(t)]\hat{H}_B
 +
@@ -1809,7 +1756,7 @@ where $\hat{H}_M$ denotes the mixing Hamiltonian, $\boldsymbol{\gamma}=(\gamma_1
 |+\rangle^{\otimes N}
 \end{equation}
 The connection with adiabatic evolution can be motivated by a Trotter-like discretization of the continuous evolution. However, QAOA is not simply a finite-step approximation of a fixed adiabatic schedule. The parameters $\boldsymbol{\gamma}$ and $\boldsymbol{\beta}$ are treated as free variational parameters and are optimized directly for the problem at hand. Increasing $p$ enlarges the variational flexibility of the circuit, but also increases its depth, number of operations, and susceptibility to hardware noise.
-The QAOA objective function is given by the expectation value of the cost Hamiltonian,
+The QAOA objective function is given by the expectation value of the cost Hamiltonian:
 \begin{equation}
 F_p(\boldsymbol{\gamma},\boldsymbol{\beta}) = \langle
 \psi_p(\boldsymbol{\gamma},\boldsymbol{\beta})
@@ -1832,7 +1779,7 @@ A standard benchmark for QAOA is the MaxCut problem, which admits a direct mappi
 
 \paragraph{Conditional Value at Risk (CVaR) optimization}
 In addition to the standard expectation-value objective, the QAOA optimization considered in this work employs the CVaR as an alternative objective function~\cite{cvar_1}. Whereas the expectation value incorporates all possible measurement outcomes according to their sampling probabilities, CVaR focuses specifically on the lower-energy tail of the sampled distribution. This provides a mechanism for directing the classical optimization towards regions of the parameter space that yield a higher probability of observing low-energy solutions.
-For a confidence level $\alpha\in(0,1]$ and a fixed measurement budget of $K$ shots, let the measured energies be sorted in ascending order,
+For a confidence level $\alpha\in(0,1]$ and a fixed measurement budget of $K$ shots, let the measured energies be sorted in ascending order:
 \begin{equation}
 e_1 \leq e_2 \leq \dots \leq e_K
 \end{equation}
@@ -1847,12 +1794,12 @@ The choice of $\alpha$ introduces a trade-off between the statistical informatio
 
 \subsection{Classical optimization in hybrid workflows}
 Variational quantum algorithms rely on a classical optimization procedure to update the parameters of the quantum circuit. The resulting objective landscape can be non-convex, while finite-shot measurements introduce statistical fluctuations and hardware noise can further perturb the objective evaluations. The choice of classical optimizer therefore constitutes an additional component of the computational workflow.
-In this work, several derivative-free optimization approaches were explored during the development of the variational workflows. These methods do not require explicit gradient evaluation and can operate directly on objective functions affected by finite-shot sampling and hardware noise. Among the approaches considered were COBYLA, which provides a local model-based optimization strategy, and Differential Evolution (DE), a population-based stochastic optimization method~\cite{Failde2023,Kandala2017,DE,DE_2}.
+In this work, several derivative-free optimization approaches were explored during the development of the variational workflows. These methods do not require explicit gradient evaluation and can operate directly on objective functions affected by finite-shot sampling and hardware noise. Among the approaches considered were COBYLA, which provides a local model-based optimization strategy, and differential evolution (DE), a population-based stochastic optimization method~\cite{Failde2023,Kandala2017,DE,DE_2}.
 
 
 
-\subsubsection{Constrained Optimization BY Linear Approximations}
-Constrained Optimization BY Linear Approximations is a derivative-free, model-based optimization algorithm originally developed by M.~J.~D.~Powell for nonlinear constrained optimization~\cite{COBYLA}. At each iteration, COBYLA constructs local linear approximations of the objective function and constraints using function evaluations at a set of nearby points. These approximations are then optimized within a local region around the current solution.
+\subsubsection{Constrained optimization by linear approximation}
+COBYLA is a derivative-free, model-based optimization algorithm originally developed by M.~J.~D.~Powell for nonlinear constrained optimization~\cite{COBYLA}. At each iteration, COBYLA constructs local linear approximations of the objective function and constraints using function evaluations at a set of nearby points. These approximations are then optimized within a local region around the current solution.
 For an $n$-dimensional parameter vector $\vec{x}$, the local subproblem can be expressed schematically as:
 \begin{equation}
 \begin{aligned}
@@ -1868,11 +1815,11 @@ For an $n$-dimensional parameter vector $\vec{x}$, the local subproblem can be e
 \end{equation}
 where $\hat{f}_k$ and $\hat{c}_{k,i}$ denote local linear approximations of the objective and constraint functions, respectively, $\vec{x}_k$ is the current iterate, and $\Delta_k$ defines the size of the local optimization region. Restricting the optimization to this region limits the step to a domain in which the linear approximations are expected to provide a useful description of the objective and constraints. The size of this region is subsequently adjusted according to the progress of the optimization.
 For the variational circuits considered in this work, the optimization variables $\vec{x}$ correspond to the circuit parameters, such as rotation angles. Since COBYLA does not require analytical or quantum-measured gradients, it can be applied directly to objective functions obtained from finite-shot quantum measurements. This makes it suitable for hybrid quantum--classical workflows in which objective evaluations may be noisy or computationally expensive.
-\subsubsection{Differential Evolution}
+\subsubsection{Differential evolution}
 DE is a stochastic, population-based optimization algorithm introduced by Storn and Price for the global optimization of continuous parameter spaces~\cite{DE,DE_2}. Unlike local model-based methods, DE maintains a population of candidate solutions and generates new candidates using scaled differences between population members. This population-based strategy can promote exploration of different regions of a multimodal objective landscape without requiring gradient information.
 At generation $g$, the population consists of $NP$ parameter vectors $\vec{x}_{i,g}$. The evolutionary process is based on three main operations:
 \begin{itemize}
-\item \textbf{Mutation:} A mutant vector is generated from a base population vector and a scaled difference between two other population members. For the commonly used DE/rand/1 strategy,
+\item \textbf{Mutation:} A mutant vector is generated from a base population vector and a scaled difference between two other population members. For the commonly used DE/rand/1 strategy:
 \begin{equation}
 \vec{v}_{i,g} = \vec{x}_{r_1,g} + F\left(\vec{x}_{r_2,g} - \vec{x}_{r_3,g}\right)
 \end{equation}
@@ -1896,8 +1843,8 @@ The implementation of quantum algorithms on current hardware is constrained by s
 \subsubsection{Decoherence and gate errors}
 A fundamental limitation of quantum processors is the interaction of qubits with their surrounding environment, which leads to decoherence and the gradual loss of quantum information over time~\cite{nielsen2010quantum}. Two characteristic timescales are commonly used to describe this behavior: the relaxation time $T_1$, which characterizes the decay of excited-state populations towards the ground state, and the dephasing time $T_2$, which characterizes the decay of phase coherence between quantum states~\cite{error_mitigation_1}.
 In addition to decoherence, quantum operations and measurements are affected by control and readout errors. These can arise from imperfect control pulses, unwanted interactions between qubits, fluctuations in the physical environment, and other hardware-dependent effects. As a result, the output of a quantum circuit generally deviates from the ideal evolution predicted by its theoretical description. The impact of these errors tends to increase with circuit depth, although their effect on a particular calculation depends on factors including the error rates, circuit architecture, qubit connectivity, coherence times, and the observable being measured~\cite{nielsen2010quantum}.
-\subsubsection{Quantum Error Mitigation (QEM)}
-Unlike quantum error correction, which aims to encode logical qubits into larger sets of physical qubits and actively suppress errors during computation, Quantum Error Mitigation (QEM) seeks to reduce the effect of noise on measured observables through modified circuit executions and classical post-processing~\cite{error_mitigation_2}. QEM is therefore particularly relevant to NISQ devices, where full fault-tolerant quantum error correction remains impractical for large-scale applications.
+\subsubsection{Quantum error mitigation}
+Unlike quantum error correction, which aims to encode logical qubits into larger sets of physical qubits and actively suppress errors during computation, quantum error mitigation (QEM) seeks to reduce the effect of noise on measured observables through modified circuit executions and classical post-processing~\cite{error_mitigation_2}. QEM is therefore particularly relevant to NISQ devices, where full fault-tolerant quantum error correction remains impractical for large-scale applications.
 Several error-mitigation strategies have been developed, including:
 \begin{itemize}
 \item \textbf{Zero-noise extrapolation (ZNE):} The effective noise affecting a circuit is intentionally increased, for example through gate folding or other noise-scaling procedures, and the corresponding expectation values are measured at several effective noise levels. These values are then extrapolated towards the zero-noise limit~\cite{error_mitigation_3}. The method does not physically remove noise from the circuit; instead, it attempts to estimate the observable that would have been obtained in the absence of noise.
