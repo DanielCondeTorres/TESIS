@@ -11111,6 +11111,209 @@
       \verb 10.1007/978-3-642-58360-5_2
       \endverb
     \endentry
+    \entry{10.1039/d1dd00024a}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=4fee7f38131d64d4c3026976f48d6b7c}{%
+           family={Wan},
+           familyi={W\bibinitperiod},
+           given={Fangping},
+           giveni={F\bibinitperiod}}}%
+        {{hash=e18e217baf323dd012b8e9327a553990}{%
+           family={Kontogiorgos-Heintz},
+           familyi={K\bibinithyphendelim H\bibinitperiod},
+           given={Daphne},
+           giveni={D\bibinitperiod}}}%
+        {{hash=5a22f09dd7b81bd8023f788a536fbb8e}{%
+           family={Fuente-Nunez},
+           familyi={F\bibinithyphendelim N\bibinitperiod},
+           given={Cesar},
+           giveni={C\bibinitperiod},
+           prefix={de\bibnamedelima la},
+           prefixi={d\bibinitperiod\bibinitdelim l\bibinitperiod}}}%
+      }
+      \strng{namehash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{fullhash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{fullhashraw}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{bibnamehash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{authorbibnamehash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{authornamehash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{authorfullhash}{391d65707a0bbb956b0940c1ec9302ad}
+      \strng{authorfullhashraw}{391d65707a0bbb956b0940c1ec9302ad}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Computers can already be programmed for superhuman pattern recognition of images and text. For machines to discover novel molecules, they must first be trained to sort through the many characteristics of molecules and determine which properties should be retained, suppressed, or enhanced to optimize functions of interest. Machines need to be able to understand, read, write, and eventually create new molecules. Today, this creative process relies on deep generative models, which have gained popularity since powerful deep neural networks were introduced to generative model frameworks. In recent years, they have demonstrated excellent ability to model complex distribution of real-word data (e.g., images, audio, text, molecules, and biological sequences). Deep generative models can generate data beyond those provided in training samples, thus yielding an efficient and rapid tool for exploring the massive search space of high-dimensional data such as DNA/protein sequences and facilitating the design of biomolecules with desired functions. Here, we review the emerging field of deep generative models applied to peptide science. In particular, we discuss several popular deep generative model frameworks as well as their applications to generate peptides with various kinds of properties (e.g., antimicrobial, anticancer, cell penetration, etc). We conclude our review with a discussion of current limitations and future perspectives in this emerging field.}
+      \field{issn}{2635-098X}
+      \field{journaltitle}{Digital Discovery}
+      \field{month}{06}
+      \field{number}{3}
+      \field{title}{Deep generative models for peptide design}
+      \field{volume}{1}
+      \field{year}{2022}
+      \field{pages}{195\bibrangedash 208}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1039/d1dd00024a
+      \endverb
+      \verb{eprint}
+      \verb https://pubs.rsc.org/dd/article-pdf/1/3/195/1831712/d1dd00024a.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1039/d1dd00024a
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1039/d1dd00024a
+      \endverb
+    \endentry
+    \entry{PROTEINMPNN}{article}{}{}
+      \name{author}{22}{}{%
+        {{hash=d095bceea66197b3fec6820ef0bfcfe3}{%
+           family={Dauparas},
+           familyi={D\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e9dce22fff1c3fd50e1a015a490de67a}{%
+           family={Anishchenko},
+           familyi={A\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=8bdd939af4543bbc6ce510e1e228755c}{%
+           family={Bennett},
+           familyi={B\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=0052b3f3fcefafb4c8f1e418cb86a4cb}{%
+           family={Bai},
+           familyi={B\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=ca37fdc31c7cf7d3a0b23a2ff798625c}{%
+           family={Ragotte},
+           familyi={R\bibinitperiod},
+           given={R.\bibnamedelimi J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=b15788f078bb83006bee8cdd7d9fdb81}{%
+           family={Milles},
+           familyi={M\bibinitperiod},
+           given={L.\bibnamedelimi F.},
+           giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=8dcc9b2c2b722308dd291001b50f10c3}{%
+           family={Wicky},
+           familyi={W\bibinitperiod},
+           given={B.\bibnamedelimi I.\bibnamedelimi M.},
+           giveni={B\bibinitperiod\bibinitdelim I\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=08ed2e8f254dcc009c8af7d2c5a9fe3a}{%
+           family={Courbet},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b2182832382270317ecc5c79360561e3}{%
+           family={Haas},
+           familyi={H\bibinitperiod},
+           given={R.\bibnamedelimi J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+        {{hash=f2a2c5086319b8021f60f30aa01649a7}{%
+           family={Bethel},
+           familyi={B\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=ba73a0cfea7dcc92c0ec782f9ea02223}{%
+           family={Leung},
+           familyi={L\bibinitperiod},
+           given={P.\bibnamedelimi J.\bibnamedelimi Y.},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+        {{hash=2bdfc89bf031fba8d8caff2d2ec1b902}{%
+           family={Huddy},
+           familyi={H\bibinitperiod},
+           given={T.\bibnamedelimi F.},
+           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=40e3273eccdd9b2d31d8b70c76b37618}{%
+           family={Pellock},
+           familyi={P\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c5bbeb002a64093d56feae5506c5a375}{%
+           family={Tischer},
+           familyi={T\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3626493b8db6ac667d6f0df2d999352b}{%
+           family={Chan},
+           familyi={C\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=f836a7e9adac82a26160dada6f66a125}{%
+           family={Koepnick},
+           familyi={K\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=d0a1fb609d3edf9a29199c56db0de6dd}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=20d89cf60cdbbaf419a50230a72c5c4d}{%
+           family={Kang},
+           familyi={K\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ca55e7e4f6ffd456116d628296bfc518}{%
+           family={Sankaran},
+           familyi={S\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=b2481a6bc24aa683e946a40352786c1a}{%
+           family={Bera},
+           familyi={B\bibinitperiod},
+           given={A.\bibnamedelimi K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=f2dd49dcd88120c6aed5fcfc74b0d4d3}{%
+           family={King},
+           familyi={K\bibinitperiod},
+           given={N.\bibnamedelimi P.},
+           giveni={N\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=a4ae2debe1c7f5174d0b3d98accdb733}{%
+           family={Baker},
+           familyi={B\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{53179ae38fc2de0a19eca562827a8fc4}
+      \strng{fullhash}{68768d46a89ad18661a7875b2db44117}
+      \strng{fullhashraw}{68768d46a89ad18661a7875b2db44117}
+      \strng{bibnamehash}{53179ae38fc2de0a19eca562827a8fc4}
+      \strng{authorbibnamehash}{53179ae38fc2de0a19eca562827a8fc4}
+      \strng{authornamehash}{53179ae38fc2de0a19eca562827a8fc4}
+      \strng{authorfullhash}{68768d46a89ad18661a7875b2db44117}
+      \strng{authorfullhashraw}{68768d46a89ad18661a7875b2db44117}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Although deep learning has revolutionized protein structure prediction, almost all experimentally characterized de novo protein designs have been generated using physically based approaches such as Rosetta. Here, we describe a deep learning–based protein sequence design method, ProteinMPNN, that has outstanding performance in both in silico and experimental tests. On native protein backbones, ProteinMPNN has a sequence recovery of 52.4\% compared with 32.9\% for Rosetta. The amino acid sequence at different positions can be coupled between single or multiple chains, enabling application to a wide range of current protein design challenges. We demonstrate the broad utility and high accuracy of ProteinMPNN using x-ray crystallography, cryo–electron microscopy, and functional studies by rescuing previously failed designs, which were made using Rosetta or AlphaFold, of protein monomers, cyclic homo-oligomers, tetrahedral nanoparticles, and target-binding proteins. Deep learning approaches such as Alphafold and Rosettafold have made reliable protein structure prediction broadly accessible. For the inverse problem, finding a sequence that folds to a desired structure, most approaches remain based on energy optimization. In two papers, a range of protein design problems were addressed through deep learning methods. Dauparas et al. built on recent deep learning protein design approaches to develop a method called ProteinMPNN. They validated designs experimentally and showed that ProteinMPNN can rescue previously failed designs made using Rosetta or Alphafold. Wicky et al. started from a random sequence and used Monte Carlo sequence search coupled with structure prediction by Alphafold to design cyclic homo-oligomers. Although the designs were generated to achieve stable expression, the sequences had to be regenerated using ProteinMPNN. This approach allowed for the design of a range of experimentally validated cyclic oligomers and paves the way for the design of increasingly complex assemblies. —VV A network-based protein design enables the generation of cyclic homo-oligomers across the nanoscopic scale.}
+      \field{journaltitle}{Science}
+      \field{number}{6615}
+      \field{title}{Robust deep learning–based protein sequence design using ProteinMPNN}
+      \field{volume}{378}
+      \field{year}{2022}
+      \field{pages}{49\bibrangedash 56}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1126/science.add2187
+      \endverb
+      \verb{eprint}
+      \verb https://www.science.org/doi/pdf/10.1126/science.add2187
+      \endverb
+      \verb{urlraw}
+      \verb https://www.science.org/doi/abs/10.1126/science.add2187
+      \endverb
+      \verb{url}
+      \verb https://www.science.org/doi/abs/10.1126/science.add2187
+      \endverb
+    \endentry
     \entry{Yang2023}{article}{}{}
       \name{author}{4}{}{%
         {{hash=116c6708c3bcef167f2151bf1ddd8380}{%
@@ -11198,6 +11401,59 @@
       \verb https://doi.org/10.1146/annurev-biodatasci-102423-011435
       \endverb
     \endentry
+    \entry{DANI_HAMILTONIAN}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3dfbf78019dcc5ac94c0796bcdc36039}{%
+           family={Conde-Torres},
+           familyi={C\bibinithyphendelim T\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=89173c6cc73e6a66e3314aab41131d3d}{%
+           family={García-Fandiño},
+           familyi={G\bibinithyphendelim F\bibinitperiod},
+           given={Rebeca},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a625dcd02c0cb5fe26137216912f6379}{%
+           family={Piñeiro},
+           familyi={P\bibinitperiod},
+           given={Ángel},
+           giveni={Á\bibinitperiod}}}%
+      }
+      \strng{namehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{fullhash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{fullhashraw}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{bibnamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{authorbibnamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{authornamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{authorfullhash}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \strng{authorfullhashraw}{0d6fe2991fc17fe9bf49a3c429044d2c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Peptides at biological interfaces often encode function through preferential compatibility with chemical environments rather than through binding to a single molecular target. We report a physically motivated, knowledge-based Hamiltonian for programming such preferences in α-helical peptides. The model maps amino-acid sequences onto a normalized energy landscape that combines helix propensity, local sequence context, residue contacts, solvent exposure, membrane charge coupling, and electrostatic screening. Random-reference Z-scores place different lengths, residue sets, and environments on a common scale. In homogeneous benchmarks, the Hamiltonian separates experimentally characterized alanine-rich Glu/Lys water-soluble helices from WALP/GWALP transmembrane model helices. In interfacial benchmarks, it recognizes canonical membrane-active antimicrobial peptides as preferentially stabilized at anionic interfaces over neutral, cationic, aqueous, and apolar alternatives, while rejecting non-antimicrobial helical controls. The same score generates sequence libraries for environment-specific compatibility, polar–apolar robustness, and one-vs-rest anionic selectivity. Low-energy ensembles display amphipathic segregation, charge regulation, and hydrophobicity periodicity at sequence separations of 3 and 4 residues, linking the designed sequences to interpretable chemical organization. Because the objective is a discrete Hamiltonian, it can be explored by exact search, classical heuristics, and binary-encoded quantum-compatible workflows without changing the scoring function. This framework provides a transparent route to design α-helical peptides whose environmental preferences are specified directly in the molecular objective.}
+      \field{issn}{1549-9618}
+      \field{journaltitle}{Journal of Chemical Theory and Computation}
+      \field{month}{09}
+      \field{number}{18}
+      \field{title}{Environment-Conditioned Design of α-Helical Peptides}
+      \field{volume}{22}
+      \field{year}{2026}
+      \field{pages}{9776\bibrangedash 9789}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1021/acs.jctc.6c01278
+      \endverb
+      \verb{eprint}
+      \verb https://pubs.acs.org/jctcce/article-pdf/doi/10.1021/acs.jctc.6c01278/68449303/acs.jctc.6c01278.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1021/acs.jctc.6c01278
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1021/acs.jctc.6c01278
+      \endverb
+    \endentry
     \entry{articulo_limitacion_ia}{article}{}{}
       \name{author}{7}{}{%
         {{hash=b83ec0b7e1a318274eea1a7e4648e45e}{%
@@ -11269,59 +11525,6 @@
       \endverb
       \verb{url}
       \verb https://doi.org/10.1021/acs.jpclett.6c01412
-      \endverb
-    \endentry
-    \entry{DANI_HAMILTONIAN}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=3dfbf78019dcc5ac94c0796bcdc36039}{%
-           family={Conde-Torres},
-           familyi={C\bibinithyphendelim T\bibinitperiod},
-           given={Daniel},
-           giveni={D\bibinitperiod}}}%
-        {{hash=89173c6cc73e6a66e3314aab41131d3d}{%
-           family={García-Fandiño},
-           familyi={G\bibinithyphendelim F\bibinitperiod},
-           given={Rebeca},
-           giveni={R\bibinitperiod}}}%
-        {{hash=a625dcd02c0cb5fe26137216912f6379}{%
-           family={Piñeiro},
-           familyi={P\bibinitperiod},
-           given={Ángel},
-           giveni={Á\bibinitperiod}}}%
-      }
-      \strng{namehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{fullhash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{fullhashraw}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{bibnamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{authorbibnamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{authornamehash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{authorfullhash}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \strng{authorfullhashraw}{0d6fe2991fc17fe9bf49a3c429044d2c}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{abstract}{Peptides at biological interfaces often encode function through preferential compatibility with chemical environments rather than through binding to a single molecular target. We report a physically motivated, knowledge-based Hamiltonian for programming such preferences in α-helical peptides. The model maps amino-acid sequences onto a normalized energy landscape that combines helix propensity, local sequence context, residue contacts, solvent exposure, membrane charge coupling, and electrostatic screening. Random-reference Z-scores place different lengths, residue sets, and environments on a common scale. In homogeneous benchmarks, the Hamiltonian separates experimentally characterized alanine-rich Glu/Lys water-soluble helices from WALP/GWALP transmembrane model helices. In interfacial benchmarks, it recognizes canonical membrane-active antimicrobial peptides as preferentially stabilized at anionic interfaces over neutral, cationic, aqueous, and apolar alternatives, while rejecting non-antimicrobial helical controls. The same score generates sequence libraries for environment-specific compatibility, polar–apolar robustness, and one-vs-rest anionic selectivity. Low-energy ensembles display amphipathic segregation, charge regulation, and hydrophobicity periodicity at sequence separations of 3 and 4 residues, linking the designed sequences to interpretable chemical organization. Because the objective is a discrete Hamiltonian, it can be explored by exact search, classical heuristics, and binary-encoded quantum-compatible workflows without changing the scoring function. This framework provides a transparent route to design α-helical peptides whose environmental preferences are specified directly in the molecular objective.}
-      \field{issn}{1549-9618}
-      \field{journaltitle}{Journal of Chemical Theory and Computation}
-      \field{month}{09}
-      \field{number}{18}
-      \field{title}{Environment-Conditioned Design of α-Helical Peptides}
-      \field{volume}{22}
-      \field{year}{2026}
-      \field{pages}{9776\bibrangedash 9789}
-      \range{pages}{14}
-      \verb{doi}
-      \verb 10.1021/acs.jctc.6c01278
-      \endverb
-      \verb{eprint}
-      \verb https://pubs.acs.org/jctcce/article-pdf/doi/10.1021/acs.jctc.6c01278/68449303/acs.jctc.6c01278.pdf
-      \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1021/acs.jctc.6c01278
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1021/acs.jctc.6c01278
       \endverb
     \endentry
     \entry{DANI_CUANTICA}{article}{}{}
@@ -11443,6 +11646,60 @@
       \endverb
       \verb{url}
       \verb https://doi.org/10.1021/acs.chemrev.9b00829
+      \endverb
+    \endentry
+    \entry{paper_dani}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=3dfbf78019dcc5ac94c0796bcdc36039}{%
+           family={Conde-Torres},
+           familyi={C\bibinithyphendelim T\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=5af753eb09baf32d7b6422f91309c8ea}{%
+           family={Seco-González},
+           familyi={S\bibinithyphendelim G\bibinitperiod},
+           given={Alejandro},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a625dcd02c0cb5fe26137216912f6379}{%
+           family={Piñeiro},
+           familyi={P\bibinitperiod},
+           given={Ángel},
+           giveni={Á\bibinitperiod}}}%
+        {{hash=a9326694a4a84a4e71fe42b841ee1183}{%
+           family={Garcia-Fandiño},
+           familyi={G\bibinithyphendelim F\bibinitperiod},
+           given={Rebeca},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{c2b734263023ee98b441e7737f11c806}
+      \strng{fullhash}{e15edafb7cba8216e98b612d82e27522}
+      \strng{fullhashraw}{e15edafb7cba8216e98b612d82e27522}
+      \strng{bibnamehash}{c2b734263023ee98b441e7737f11c806}
+      \strng{authorbibnamehash}{c2b734263023ee98b441e7737f11c806}
+      \strng{authornamehash}{c2b734263023ee98b441e7737f11c806}
+      \strng{authorfullhash}{e15edafb7cba8216e98b612d82e27522}
+      \strng{authorfullhashraw}{e15edafb7cba8216e98b612d82e27522}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Quantum computing has rapidly emerged as one of the fastest-growing research domains, driven by both technological breakthroughs and the promise of computational advantages over classical systems. This study presents a comprehensive bibliometric analysis of the global quantum computing literature from 1980 to 2025, comprising 31,662 publications indexed in Scopus and accumulating over 800,000 citations. Using advanced bibliometric techniques—including co-authorship mapping, keyword co-occurrence networks, co-citation analysis, and centrality measures—we characterize publication trends, institutional contributions, collaborative structures, and thematic evolution across the field. The results reveal exponential growth in output since 2015, led primarily by the United States, China, and Europe, with key institutions such as MIT, the Chinese Academy of Sciences, CNRS, and the University of Waterloo at the forefront. The intellectual structure exhibits a dual-core configuration, with foundational algorithmic work (e.g. Shor, Grover, Nielsen \& Chuang) tightly connected to emerging NISQ-era applications such as quantum machine learning, cryptography, and hybrid algorithms. Keyword analysis reveals the progressive expansion from core quantum algorithms toward increasingly diverse applied domains in healthcare, finance, chemistry, energy, and climate modeling. Public funding bodies (e.g. NSFC, NSF, European Commission, DOE, DoD, MoST) and private-sector investment from major technology firms are jointly driving this translational acceleration. Together, these findings provide an integrated quantitative map of the field’s evolution, offering valuable insight for future scientific policy, international collaboration, and strategic funding initiatives.}
+      \field{issn}{2196-0763}
+      \field{journaltitle}{EPJ Quantum Technology}
+      \field{number}{1}
+      \field{title}{Mapping the quantum computing landscape: growth, collaboration, and thematic convergence}
+      \field{volume}{13}
+      \field{year}{2026}
+      \field{pages}{7}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1140/epjqt/s40507-026-00464-4
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1140/epjqt/s40507-026-00464-4
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1140/epjqt/s40507-026-00464-4
       \endverb
     \endentry
     \entry{Levinthal_paradox}{article}{}{}
@@ -11722,59 +11979,79 @@
       \field{title}{Quantum Computation and Quantum Information: 10th Anniversary Edition}
       \field{year}{2010}
     \endentry
-    \entry{paper_dani}{article}{}{}
-      \name{author}{4}{}{%
-        {{hash=3dfbf78019dcc5ac94c0796bcdc36039}{%
-           family={Conde-Torres},
-           familyi={C\bibinithyphendelim T\bibinitperiod},
-           given={Daniel},
-           giveni={D\bibinitperiod}}}%
-        {{hash=5af753eb09baf32d7b6422f91309c8ea}{%
-           family={Seco-González},
-           familyi={S\bibinithyphendelim G\bibinitperiod},
-           given={Alejandro},
-           giveni={A\bibinitperiod}}}%
-        {{hash=a625dcd02c0cb5fe26137216912f6379}{%
-           family={Piñeiro},
-           familyi={P\bibinitperiod},
-           given={Ángel},
-           giveni={Á\bibinitperiod}}}%
-        {{hash=a9326694a4a84a4e71fe42b841ee1183}{%
-           family={Garcia-Fandiño},
-           familyi={G\bibinithyphendelim F\bibinitperiod},
-           given={Rebeca},
-           giveni={R\bibinitperiod}}}%
+    \entry{grover}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{hash=619ef89ee12058aba6b0df9b17b11ca3}{%
+           family={Grover},
+           familyi={G\bibinitperiod},
+           given={Lov\bibnamedelima K.},
+           giveni={L\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
       }
-      \strng{namehash}{c2b734263023ee98b441e7737f11c806}
-      \strng{fullhash}{e15edafb7cba8216e98b612d82e27522}
-      \strng{fullhashraw}{e15edafb7cba8216e98b612d82e27522}
-      \strng{bibnamehash}{c2b734263023ee98b441e7737f11c806}
-      \strng{authorbibnamehash}{c2b734263023ee98b441e7737f11c806}
-      \strng{authornamehash}{c2b734263023ee98b441e7737f11c806}
-      \strng{authorfullhash}{e15edafb7cba8216e98b612d82e27522}
-      \strng{authorfullhashraw}{e15edafb7cba8216e98b612d82e27522}
+      \list{location}{1}{%
+        {Philadelphia, Pennsylvania, USA}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{fullhash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{fullhashraw}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{bibnamehash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{authorbibnamehash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{authornamehash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{authorfullhash}{619ef89ee12058aba6b0df9b17b11ca3}
+      \strng{authorfullhashraw}{619ef89ee12058aba6b0df9b17b11ca3}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{abstract}{Quantum computing has rapidly emerged as one of the fastest-growing research domains, driven by both technological breakthroughs and the promise of computational advantages over classical systems. This study presents a comprehensive bibliometric analysis of the global quantum computing literature from 1980 to 2025, comprising 31,662 publications indexed in Scopus and accumulating over 800,000 citations. Using advanced bibliometric techniques—including co-authorship mapping, keyword co-occurrence networks, co-citation analysis, and centrality measures—we characterize publication trends, institutional contributions, collaborative structures, and thematic evolution across the field. The results reveal exponential growth in output since 2015, led primarily by the United States, China, and Europe, with key institutions such as MIT, the Chinese Academy of Sciences, CNRS, and the University of Waterloo at the forefront. The intellectual structure exhibits a dual-core configuration, with foundational algorithmic work (e.g. Shor, Grover, Nielsen \& Chuang) tightly connected to emerging NISQ-era applications such as quantum machine learning, cryptography, and hybrid algorithms. Keyword analysis reveals the progressive expansion from core quantum algorithms toward increasingly diverse applied domains in healthcare, finance, chemistry, energy, and climate modeling. Public funding bodies (e.g. NSFC, NSF, European Commission, DOE, DoD, MoST) and private-sector investment from major technology firms are jointly driving this translational acceleration. Together, these findings provide an integrated quantitative map of the field’s evolution, offering valuable insight for future scientific policy, international collaboration, and strategic funding initiatives.}
-      \field{issn}{2196-0763}
-      \field{journaltitle}{EPJ Quantum Technology}
-      \field{number}{1}
-      \field{title}{Mapping the quantum computing landscape: growth, collaboration, and thematic convergence}
-      \field{volume}{13}
-      \field{year}{2026}
-      \field{pages}{7}
-      \range{pages}{1}
+      \field{booktitle}{Proceedings of the Twenty-Eighth Annual ACM Symposium on Theory of Computing}
+      \field{isbn}{0897917855}
+      \field{series}{STOC '96}
+      \field{title}{{A fast quantum mechanical algorithm for database search.}}
+      \field{year}{1996}
+      \field{pages}{212\bibrangedash 219}
+      \range{pages}{8}
       \verb{doi}
-      \verb 10.1140/epjqt/s40507-026-00464-4
+      \verb 10.1145/237814.237866
       \endverb
       \verb{urlraw}
-      \verb https://doi.org/10.1140/epjqt/s40507-026-00464-4
+      \verb https://doi.org/10.1145/237814.237866
       \endverb
       \verb{url}
-      \verb https://doi.org/10.1140/epjqt/s40507-026-00464-4
+      \verb https://doi.org/10.1145/237814.237866
       \endverb
+    \endentry
+    \entry{shor}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{hash=a24fb60f0ae3752c34144e38865ecca9}{%
+           family={Shor},
+           familyi={S\bibinitperiod},
+           given={P.W.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{fullhash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{fullhashraw}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{bibnamehash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{authorbibnamehash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{authornamehash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{authorfullhash}{a24fb60f0ae3752c34144e38865ecca9}
+      \strng{authorfullhashraw}{a24fb60f0ae3752c34144e38865ecca9}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings 35th Annual Symposium on Foundations of Computer Science}
+      \field{title}{{Algorithms for quantum computation: discrete logarithms and factoring.}}
+      \field{year}{1994}
+      \field{pages}{124\bibrangedash 134}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/SFCS.1994.365700
+      \endverb
+      \keyw{Quantum computing;Quantum mechanics;Polynomials;Computational modeling;Physics computing;Computer simulation;Costs;Mechanical factors;Cryptography;Circuit simulation}
     \endentry
     \entry{preskill2018quantum}{article}{}{}
       \name{author}{1}{}{%
@@ -12303,6 +12580,7 @@
       \strng{authornamehash}{7082a9c99d5d51479d4cfba6bbac2d30}
       \strng{authorfullhash}{7082a9c99d5d51479d4cfba6bbac2d30}
       \strng{authorfullhashraw}{7082a9c99d5d51479d4cfba6bbac2d30}
+      \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -14980,154 +15258,6 @@
       \endverb
       \verb{url}
       \verb https://www.sciencedirect.com/science/article/pii/S0005273699001984
-      \endverb
-    \endentry
-    \entry{PROTEINMPNN}{article}{}{}
-      \name{author}{22}{}{%
-        {{hash=d095bceea66197b3fec6820ef0bfcfe3}{%
-           family={Dauparas},
-           familyi={D\bibinitperiod},
-           given={J.},
-           giveni={J\bibinitperiod}}}%
-        {{hash=e9dce22fff1c3fd50e1a015a490de67a}{%
-           family={Anishchenko},
-           familyi={A\bibinitperiod},
-           given={I.},
-           giveni={I\bibinitperiod}}}%
-        {{hash=8bdd939af4543bbc6ce510e1e228755c}{%
-           family={Bennett},
-           familyi={B\bibinitperiod},
-           given={N.},
-           giveni={N\bibinitperiod}}}%
-        {{hash=0052b3f3fcefafb4c8f1e418cb86a4cb}{%
-           family={Bai},
-           familyi={B\bibinitperiod},
-           given={H.},
-           giveni={H\bibinitperiod}}}%
-        {{hash=ca37fdc31c7cf7d3a0b23a2ff798625c}{%
-           family={Ragotte},
-           familyi={R\bibinitperiod},
-           given={R.\bibnamedelimi J.},
-           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-        {{hash=b15788f078bb83006bee8cdd7d9fdb81}{%
-           family={Milles},
-           familyi={M\bibinitperiod},
-           given={L.\bibnamedelimi F.},
-           giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
-        {{hash=8dcc9b2c2b722308dd291001b50f10c3}{%
-           family={Wicky},
-           familyi={W\bibinitperiod},
-           given={B.\bibnamedelimi I.\bibnamedelimi M.},
-           giveni={B\bibinitperiod\bibinitdelim I\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
-        {{hash=08ed2e8f254dcc009c8af7d2c5a9fe3a}{%
-           family={Courbet},
-           familyi={C\bibinitperiod},
-           given={A.},
-           giveni={A\bibinitperiod}}}%
-        {{hash=b2182832382270317ecc5c79360561e3}{%
-           family={Haas},
-           familyi={H\bibinitperiod},
-           given={R.\bibnamedelimi J.},
-           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
-           prefix={de},
-           prefixi={d\bibinitperiod}}}%
-        {{hash=f2a2c5086319b8021f60f30aa01649a7}{%
-           family={Bethel},
-           familyi={B\bibinitperiod},
-           given={N.},
-           giveni={N\bibinitperiod}}}%
-        {{hash=ba73a0cfea7dcc92c0ec782f9ea02223}{%
-           family={Leung},
-           familyi={L\bibinitperiod},
-           given={P.\bibnamedelimi J.\bibnamedelimi Y.},
-           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
-        {{hash=2bdfc89bf031fba8d8caff2d2ec1b902}{%
-           family={Huddy},
-           familyi={H\bibinitperiod},
-           given={T.\bibnamedelimi F.},
-           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
-        {{hash=40e3273eccdd9b2d31d8b70c76b37618}{%
-           family={Pellock},
-           familyi={P\bibinitperiod},
-           given={S.},
-           giveni={S\bibinitperiod}}}%
-        {{hash=c5bbeb002a64093d56feae5506c5a375}{%
-           family={Tischer},
-           familyi={T\bibinitperiod},
-           given={D.},
-           giveni={D\bibinitperiod}}}%
-        {{hash=3626493b8db6ac667d6f0df2d999352b}{%
-           family={Chan},
-           familyi={C\bibinitperiod},
-           given={F.},
-           giveni={F\bibinitperiod}}}%
-        {{hash=f836a7e9adac82a26160dada6f66a125}{%
-           family={Koepnick},
-           familyi={K\bibinitperiod},
-           given={B.},
-           giveni={B\bibinitperiod}}}%
-        {{hash=d0a1fb609d3edf9a29199c56db0de6dd}{%
-           family={Nguyen},
-           familyi={N\bibinitperiod},
-           given={H.},
-           giveni={H\bibinitperiod}}}%
-        {{hash=20d89cf60cdbbaf419a50230a72c5c4d}{%
-           family={Kang},
-           familyi={K\bibinitperiod},
-           given={A.},
-           giveni={A\bibinitperiod}}}%
-        {{hash=ca55e7e4f6ffd456116d628296bfc518}{%
-           family={Sankaran},
-           familyi={S\bibinitperiod},
-           given={B.},
-           giveni={B\bibinitperiod}}}%
-        {{hash=b2481a6bc24aa683e946a40352786c1a}{%
-           family={Bera},
-           familyi={B\bibinitperiod},
-           given={A.\bibnamedelimi K.},
-           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
-        {{hash=f2dd49dcd88120c6aed5fcfc74b0d4d3}{%
-           family={King},
-           familyi={K\bibinitperiod},
-           given={N.\bibnamedelimi P.},
-           giveni={N\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
-        {{hash=a4ae2debe1c7f5174d0b3d98accdb733}{%
-           family={Baker},
-           familyi={B\bibinitperiod},
-           given={D.},
-           giveni={D\bibinitperiod}}}%
-      }
-      \strng{namehash}{53179ae38fc2de0a19eca562827a8fc4}
-      \strng{fullhash}{68768d46a89ad18661a7875b2db44117}
-      \strng{fullhashraw}{68768d46a89ad18661a7875b2db44117}
-      \strng{bibnamehash}{53179ae38fc2de0a19eca562827a8fc4}
-      \strng{authorbibnamehash}{53179ae38fc2de0a19eca562827a8fc4}
-      \strng{authornamehash}{53179ae38fc2de0a19eca562827a8fc4}
-      \strng{authorfullhash}{68768d46a89ad18661a7875b2db44117}
-      \strng{authorfullhashraw}{68768d46a89ad18661a7875b2db44117}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{abstract}{Although deep learning has revolutionized protein structure prediction, almost all experimentally characterized de novo protein designs have been generated using physically based approaches such as Rosetta. Here, we describe a deep learning–based protein sequence design method, ProteinMPNN, that has outstanding performance in both in silico and experimental tests. On native protein backbones, ProteinMPNN has a sequence recovery of 52.4\% compared with 32.9\% for Rosetta. The amino acid sequence at different positions can be coupled between single or multiple chains, enabling application to a wide range of current protein design challenges. We demonstrate the broad utility and high accuracy of ProteinMPNN using x-ray crystallography, cryo–electron microscopy, and functional studies by rescuing previously failed designs, which were made using Rosetta or AlphaFold, of protein monomers, cyclic homo-oligomers, tetrahedral nanoparticles, and target-binding proteins. Deep learning approaches such as Alphafold and Rosettafold have made reliable protein structure prediction broadly accessible. For the inverse problem, finding a sequence that folds to a desired structure, most approaches remain based on energy optimization. In two papers, a range of protein design problems were addressed through deep learning methods. Dauparas et al. built on recent deep learning protein design approaches to develop a method called ProteinMPNN. They validated designs experimentally and showed that ProteinMPNN can rescue previously failed designs made using Rosetta or Alphafold. Wicky et al. started from a random sequence and used Monte Carlo sequence search coupled with structure prediction by Alphafold to design cyclic homo-oligomers. Although the designs were generated to achieve stable expression, the sequences had to be regenerated using ProteinMPNN. This approach allowed for the design of a range of experimentally validated cyclic oligomers and paves the way for the design of increasingly complex assemblies. —VV A network-based protein design enables the generation of cyclic homo-oligomers across the nanoscopic scale.}
-      \field{journaltitle}{Science}
-      \field{number}{6615}
-      \field{title}{Robust deep learning–based protein sequence design using ProteinMPNN}
-      \field{volume}{378}
-      \field{year}{2022}
-      \field{pages}{49\bibrangedash 56}
-      \range{pages}{8}
-      \verb{doi}
-      \verb 10.1126/science.add2187
-      \endverb
-      \verb{eprint}
-      \verb https://www.science.org/doi/pdf/10.1126/science.add2187
-      \endverb
-      \verb{urlraw}
-      \verb https://www.science.org/doi/abs/10.1126/science.add2187
-      \endverb
-      \verb{url}
-      \verb https://www.science.org/doi/abs/10.1126/science.add2187
       \endverb
     \endentry
     \entry{ROSETTA}{article}{}{}

@@ -1,8 +1,8 @@
 \chapter{Materials and Methods}\label{methods}
 \chapterquote{"My needle is not just a weapon; it is a tool of restoration. I will stitch this broken world back together, or I will watch it unravel entirely."}{--- Hornet (Hollow Knight: Silksong)}
 
-\cleardoublepage
-
+%\cleardoublepage
+\newpage
 With the main objectives of this work in mind, the present chapter provides a description of the computational methods employed throughout this thesis. It begins with an overview of molecular dynamics (MD) simulations, the primary simulation technique used to generate and analyze the trajectories under study. This is followed by a summary of the analytical tools used to interpret the resulting data. The chapter then turns from classical molecular-dynamics simulations to quantum-computing (QC) approaches. This thesis evaluates, as a proof of concept, whether selected peptide-folding and sequence-design problems can be formulated and explored using currently available quantum algorithms and hardware or simulators. Together, these approaches provide the framework for the conformational sampling and analysis presented in the following sections.
 
 
@@ -426,7 +426,7 @@ Thus, the lateral dimensions are scaled together to preserve the symmetry of the
 \end{pmatrix}
 \end{equation}
 where $\beta_{xy}$ describes the common compressibility applied to the two lateral directions, while $\beta_z$ describes the response along the membrane normal.
-This separation allows the membrane area to equilibrate independently from the box dimension normal to the bilayer, providing an appropriate treatment of the distinct lateral and normal responses of the membrane. The choice of pressure-coupling scheme can influence the structural and dynamical properties of lipid bilayers and should therefore be considered carefully in membrane simulations~\cite{Ivanova2018,Gromacs2015,10.1371/journal.pcbi.1000810}
+This separation allows the membrane area to equilibrate independently from the box dimension normal to the bilayer, providing an appropriate treatment of the distinct lateral and normal responses of the membrane. The choice of pressure-coupling scheme can influence the structural and dynamical properties of lipid bilayers and should therefore be considered carefully in membrane simulations~\cite{Ivanova2018,Gromacs2015,10.1371/journal.pcbi.1000810}.
 
 
 
