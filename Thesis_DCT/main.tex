@@ -17,6 +17,7 @@
 \usepackage{lipsum}
 \usepackage{emptypage}
 \usepackage{multicol}
+\usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{svg}
 \svgsetup{inkscapeexe={/Applications/Inkscape.app/Contents/MacOS/inkscape}}
@@ -90,19 +91,19 @@
 \renewcommand{\headrulewidth}{0.4pt} 
 
 % Macro to insert the folding peptide image based on page progress
-%\makeatletter
-%\newcommand{\insertpeptide}{%
-%  \ifnum\value{abspage}>0
-%    \edef\totalpagesnum{\zref@extractdefault{LastPage}{abspage}{240}}%
-%    \edef\imgindex{\fpeval{min(240, max(1, round(1 + (\value{abspage} - 1) / max(1, \totalpagesnum - 1) * 239, 0)))}}%
-%    \raisebox{-0.32\height}{\includegraphics[height=2.1cm]{FOLDING_PEPTIDE_PICTURE/folding_\imgindex.png}}%
-%  \fi
-%}
-%\makeatother
+\makeatletter
+\newcommand{\insertpeptide}{%
+  \ifnum\value{abspage}>0
+    \edef\totalpagesnum{\zref@extractdefault{LastPage}{abspage}{240}}%
+   \edef\imgindex{\fpeval{min(240, max(1, round(1 + (\value{abspage} - 1) / max(1, \totalpagesnum - 1) * 239, 0)))}}%
+    \raisebox{-0.32\height}{\includegraphics[height=2.1cm]{FOLDING_PEPTIDE_PICTURE/folding_\imgindex.png}}%
+  \fi
+}
+\makeatother
 
 % Define footers (page numbers and folding peptide on outer corners)
 \fancyfoot[LE]{\thepage} % Even pages: page number on right
-\fancyfoot[RO]{\thepage} % Odd pages: page number on left %\thepage\quad\insertpeptide
+\fancyfoot[RO]{\thepage\quad\insertpeptide} % Odd pages: page number on left
 
 % Remove headers & footers from cover, index, and chapter pages
 \fancypagestyle{plain}{%
@@ -110,7 +111,7 @@
     \renewcommand{\headrulewidth}{0pt} % Remove header line
     \renewcommand{\footrulewidth}{0pt} % Remove footer line
     \fancyfoot[LE]{\thepage} % Even pages: page number on left
-    \fancyfoot[RO]{\thepage} % Odd pages: page number on right %\thepage\quad\insertpeptide
+    \fancyfoot[RO]{\thepage\quad\insertpeptide} % Odd pages: page number on right
 }
 
 
@@ -166,7 +167,7 @@
 % Ensure chapter pages have no headers, footers, or page numbers
 \makeatletter
 \renewcommand{\chapter}{%
-   % \cleardoublepage
+    \cleardoublepage
     \thispagestyle{plain} % Remove headers/footers
     \pagestyle{fancy} % Resume normal headers and footers from next page
     \@afterindentfalse
@@ -242,7 +243,7 @@
 \begin{document}
 
 \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{Portada_Contraportada/Portada_tese.pdf} 
-%\cleardoublepage
+\cleardoublepage
 
 %\title{Computational Insights into the Biophysics of Antimicrobial Peptides and the Rational Design of Environment-Conditioned Peptide Therapeutics}
 %\author{Daniel Conde Torres}
@@ -290,10 +291,10 @@
 
 
 
-%\cleardoublepage
+\cleardoublepage
 
 \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{Portada_Contraportada/Portada_interna.pdf}
-%\cleardoublepage
+\cleardoublepage
 
 % Declaracion responsable
 \pagenumbering{Roman}
@@ -304,17 +305,17 @@
 % \includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{authorization_apg.pdf} % Authorization angel
 
 
-%\cleardoublepage
+\cleardoublepage
 \include{General_Sections/Acknowledgements}
-%\cleardoublepage
+\cleardoublepage
 \tableofcontents
 
 %% Article Relationship
-%\cleardoublepage
+\cleardoublepage
 \include{General_Sections/List_of_publications}
 
 %Abbreviations and Acronyms
-%\cleardoublepage
+\cleardoublepage
 \section*{Abbreviations and Acronyms} % Use \section* instead of \chapter*
 \phantomsection
 \addcontentsline{toc}{chapter}{Abbreviations and Acronyms} % Add to ToC at chapter level
@@ -427,14 +428,14 @@
 \end{flushleft}
 
 %% Summary
-%\cleardoublepage
+\cleardoublepage
 \include{General_Sections/Summary}
 
 % Preface
-%\cleardoublepage
+\cleardoublepage
 \include{General_Sections/Preface}
 
-%\cleardoublepage
+\cleardoublepage
 \pagenumbering{arabic}
 
 % Introduction
@@ -461,7 +462,7 @@
 % References
 \chapter{References}
 \chapterquote{``Everyone, please! Share your energy with me!''}{--- Son Goku, Dragon Ball Z}
-%\cleardoublepage
+\cleardoublepage
 \newpage
 \printbibliography[heading=none]
 

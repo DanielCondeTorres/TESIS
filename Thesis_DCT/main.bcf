@@ -2953,24 +2953,30 @@
     <bcf:citekey order="375" intorder="1">DANI_METADINAMICA</bcf:citekey>
     <bcf:citekey order="376" intorder="1">DANI_METADINAMICA</bcf:citekey>
     <bcf:citekey order="377" intorder="1">paper_dani</bcf:citekey>
-    <bcf:citekey order="378" intorder="1">DANI_CUANTICA</bcf:citekey>
-    <bcf:citekey order="379" intorder="1">DANI_CUANTICA</bcf:citekey>
-    <bcf:citekey order="380" intorder="1">DANI_CUANTICA</bcf:citekey>
-    <bcf:citekey order="381" intorder="1">DANI_CUANTICA</bcf:citekey>
-    <bcf:citekey order="382" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="383" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="384" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="385" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="386" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="387" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="378" intorder="1">shor</bcf:citekey>
+    <bcf:citekey order="379" intorder="1">grover</bcf:citekey>
+    <bcf:citekey order="380" intorder="1">nielsen2010quantum</bcf:citekey>
+    <bcf:citekey order="381" intorder="1">preskill2018quantum</bcf:citekey>
+    <bcf:citekey order="382" intorder="1">paper_dani</bcf:citekey>
+    <bcf:citekey order="383" intorder="1">QAOA</bcf:citekey>
+    <bcf:citekey order="384" intorder="1">DANI_CUANTICA</bcf:citekey>
+    <bcf:citekey order="385" intorder="1">DANI_CUANTICA</bcf:citekey>
+    <bcf:citekey order="386" intorder="1">DANI_CUANTICA</bcf:citekey>
+    <bcf:citekey order="387" intorder="1">DANI_CUANTICA</bcf:citekey>
     <bcf:citekey order="388" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="389" intorder="1">DANI_LIPIDOS</bcf:citekey>
-    <bcf:citekey order="390" intorder="1">DANI_METADINAMICA</bcf:citekey>
-    <bcf:citekey order="391" intorder="1">DANI_METADINAMICA</bcf:citekey>
-    <bcf:citekey order="392" intorder="1">paper_dani</bcf:citekey>
-    <bcf:citekey order="393" intorder="1">DANI_CUANTICA</bcf:citekey>
+    <bcf:citekey order="389" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="390" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="391" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="392" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="393" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
     <bcf:citekey order="394" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
-    <bcf:citekey order="395" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="395" intorder="1">DANI_LIPIDOS</bcf:citekey>
+    <bcf:citekey order="396" intorder="1">DANI_METADINAMICA</bcf:citekey>
+    <bcf:citekey order="397" intorder="1">DANI_METADINAMICA</bcf:citekey>
+    <bcf:citekey order="398" intorder="1">paper_dani</bcf:citekey>
+    <bcf:citekey order="399" intorder="1">DANI_CUANTICA</bcf:citekey>
+    <bcf:citekey order="400" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
+    <bcf:citekey order="401" intorder="1">DANI_HAMILTONIAN</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
